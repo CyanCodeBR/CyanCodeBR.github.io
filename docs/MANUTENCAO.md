@@ -39,7 +39,7 @@
 
 ## Publicação manual (sem GitHub Actions)
 
-Use somente quando o GitHub Actions estiver indisponível (por exemplo, conta bloqueada por cobrança, como em 16/12/2026). Nesse modo o Pages publica a branch `gh-pages` (*Settings → Pages → Source: Deploy from a branch → gh-pages / root*).
+Use somente quando o GitHub Actions estiver indisponível (por exemplo, conta bloqueada por cobrança, como ocorreu na conta pessoal em 16/12/2026). Nesse modo o Pages publica a branch `gh-pages` (*Settings → Pages → Source: Deploy from a branch → gh-pages / root*).
 
 ```bash
 npm run sync                      # opcional: atualiza data/ com os releases (GITHUB_TOKEN opcional)

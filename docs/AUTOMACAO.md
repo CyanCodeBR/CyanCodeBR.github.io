@@ -28,7 +28,7 @@ Sem o segredo, o workflow do projeto apenas registra um aviso e termina com suce
 
 *Settings → Pages → Build and deployment → Source:* **GitHub Actions**. Para domínio próprio, configure-o na mesma tela; o build seguinte usa o novo endereço automaticamente.
 
-> **Estado em 16/12/2026:** o Actions está bloqueado na conta por pendência de cobrança e o Pages está temporariamente em "Deploy from a branch" (`gh-pages`). Veja "Publicação manual" em `docs/MANUTENCAO.md` e como voltar ao modo automático.
+> O portal está na organização `CyanCodeBR` (repositório `CyanCodeBR.github.io`), com o Pages em **GitHub Actions**. Se o Actions ficar indisponível, veja "Publicação manual" em `docs/MANUTENCAO.md`.
 
 ## Garantias
 

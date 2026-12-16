@@ -6,7 +6,7 @@
 
 O portal CyanCode foi construído, testado, documentado e **publicado** em **https://cyancodebr.github.io/** (repositório público `CyanCodeBR/CyanCodeBR.github.io`, da organização CyanCodeBR; publicação autorizada pelo proprietário em 16/12/2026). Ele foi publicado primeiro em `SrLuther/CyanCode` e depois transferido para a organização, para ter um endereço sem subdiretório. O nome "CyanCode" no GitHub já pertencia a outra conta.
 
-**Situação da publicação:** os workflows do GitHub Actions **não puderam rodar** porque a conta está bloqueada por uma pendência de cobrança no GitHub (mensagem: *"The job was not started because your account is locked due to a billing issue"*). Por isso o portal foi publicado **provisoriamente** a partir da branch `gh-pages`, com o site gerado localmente. Enquanto isso durar, **a sincronização automática não acontece**: novos releases só aparecem após uma publicação manual (`docs/MANUTENCAO.md`). Resolvida a pendência, basta voltar a fonte do Pages para "GitHub Actions" (seção 15).
+**Situação da publicação:** na conta pessoal `SrLuther` o GitHub Actions estava bloqueado por uma pendência de cobrança, e o portal ficou algumas horas no ar por publicação manual (branch `gh-pages`). Na organização `CyanCodeBR` o Actions funciona: o workflow "Publicar portal" rodou com sucesso no GitHub (sincronização, build, deploy e `verificar-publicado`), fez o primeiro commit automático de dados e a branch `gh-pages` foi removida. **O portal se atualiza sozinho.** A pendência de cobrança na conta pessoal continua, mas não afeta o portal.
 
 Entregue:
 - site estático (Astro 7 + TypeScript) com as sete áreas pedidas, mais Privacidade, 404, sitemap, robots e feed RSS;
@@ -84,7 +84,7 @@ CyanCode/
 | Roadmap com 5 estados, curado, sem datas | ✅ |
 | Feedback via Google Forms com pré-preenchimento | ⚙️ Preparado; desativado até o formulário existir. |
 | Integração GitHub (releases, pré-releases, rascunhos, assets, downloads, changelog, repositório) | ✅ |
-| Automação: validação, testes, sincronização, build, publicação; 3 gatilhos | ✅ Escrita e testada localmente; ainda não executada no GitHub. |
+| Automação: validação, testes, sincronização, build, publicação; 3 gatilhos | ✅ Executada com sucesso no GitHub (push → sincronização, build, deploy e verificação). |
 | Tema claro/escuro automático, manual e persistente; movimento reduzido | ✅ |
 | SEO: metadados por página, Open Graph, favicon, sitemap, robots, 404, URLs amigáveis | ✅ |
 | Domínio próprio / subdiretório sem endereço fixo | ✅ Testado em `/CyanCode/`. |
@@ -133,7 +133,7 @@ CyanCode/
 | Falhas da API | ✅ Rede, 500, 403/cota, cota quase esgotada, 404 de documento, JSON inválido, repositório privado: dados anteriores preservados em todos os casos |
 | Token | ✅ Teste confirma que o token nunca é gravado em disco |
 | Verificação do site publicado (`verificar-publicado.ts`) | ✅ contra o preview local e contra https://cyancodebr.github.io/ (páginas principais, sitemap, robots, feed e logotipos com HTTP 200; endereço inexistente com 404) |
-| Workflows no GitHub Actions | ❌ não executados: conta bloqueada por pendência de cobrança no GitHub |
+| Workflows no GitHub Actions | ✅ "Publicar portal" (3 jobs) e "CI" aprovados na organização CyanCodeBR; os gatilhos agendado e `repository_dispatch` ainda não foram observados |
 | Painel de Problemas do VS Code | ✅ Nenhum erro ou aviso (pode cobrir só arquivos abertos) |
 | MultiScala: build Release do Planner, `dotnet format`, captura da janela | ✅ 0 avisos/erros; menu visível na barra de status |
 
@@ -171,8 +171,8 @@ CyanCode/
 
 ## 12. Pendências
 
-1. **Resolver a pendência de cobrança da conta no GitHub** (Settings → Billing). Sem isso o Actions não roda e o portal não se atualiza sozinho.
-2. Depois: mudar a fonte do Pages para "GitHub Actions", executar "Publicar portal", conferir `verificar-publicado` e apagar a branch `gh-pages` (`docs/MANUTENCAO.md`).
+1. Resolver a pendência de cobrança da conta pessoal no GitHub (não afeta o portal, que está na organização).
+2. Revisar os pull requests abertos pelo Dependabot.
 3. Criar o Google Forms e preencher `site.config.yaml` (`docs/GOOGLE_FORMS.md`).
 4. Configurar o `CYANCODE_DISPATCH_TOKEN` e o workflow de notificação no MultiScala (`docs/AUTOMACAO.md`).
 5. Revisar, commitar e lançar o branch `feat/integracao-cyancode` do MultiScala depois que o portal estiver no ar.
@@ -189,7 +189,7 @@ CyanCode/
 
 ## 14. Endereço oficial do portal
 
-**https://cyancodebr.github.io/** — repositório https://github.com/CyanCodeBR/CyanCodeBR.github.io. Publicado em 16/12/2026, provisoriamente pela branch `gh-pages` (seção 1).
+**https://cyancodebr.github.io/** — repositório https://github.com/CyanCodeBR/CyanCodeBR.github.io. Publicado em 16/12/2026 pelo GitHub Actions.
 
 ## 15. Procedimentos
 
