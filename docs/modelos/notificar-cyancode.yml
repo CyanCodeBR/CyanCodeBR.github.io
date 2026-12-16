@@ -27,7 +27,7 @@ jobs:
       - name: Enviar repository_dispatch ao portal
         env:
           TOKEN: ${{ secrets.CYANCODE_DISPATCH_TOKEN }}
-          PORTAL: SrLuther/CyanCode # repositório do portal
+          PORTAL: CyanCodeBR/CyanCodeBR.github.io # repositório do portal
           PROJETO: multiscala # slug do projeto no portal (projects/<slug>/)
           TAG: ${{ github.event.release.tag_name }}
         run: |

@@ -56,7 +56,7 @@ O CyanCode é um **site estático** gerado pelo [Astro](https://astro.build) e h
 
 Nada é fixo no código. `astro.config.mjs` lê `SITE_URL` e `BASE_PATH`; no GitHub Actions eles vêm de `actions/configure-pages`. Todos os links internos passam por `url()`/`rotas` (`src/lib/url.ts`). Os testes E2E rodam num build em `/CyanCode/` e verificam que todo link interno respeita o subdiretório. Para um domínio próprio, basta configurá-lo no GitHub Pages: o próximo build passa a usá-lo automaticamente.
 
-> `robots.txt` só é lido pelos buscadores na raiz do domínio. Num subdiretório (`usuario.github.io/CyanCode/`) ele é gerado mas ignorado; o sitemap continua sendo referenciado nas páginas.
+> `robots.txt` só é lido pelos buscadores na raiz do domínio. Num subdiretório (`usuario.github.io/repositorio/`) ele é gerado mas ignorado. O endereço oficial, `https://cyancodebr.github.io/`, é raiz de domínio, então o `robots.txt` vale.
 
 ## Dados e falhas
 

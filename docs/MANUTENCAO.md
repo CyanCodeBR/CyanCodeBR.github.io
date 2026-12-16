@@ -43,14 +43,14 @@ Use somente quando o GitHub Actions estiver indisponível (por exemplo, conta bl
 
 ```bash
 npm run sync                      # opcional: atualiza data/ com os releases (GITHUB_TOKEN opcional)
-SITE_URL=https://srluther.github.io BASE_PATH=/CyanCode/ npm run build
-SITE_URL=https://srluther.github.io BASE_PATH=/CyanCode/ npm run check-links
+SITE_URL=https://cyancodebr.github.io BASE_PATH=/ npm run build
+SITE_URL=https://cyancodebr.github.io BASE_PATH=/ npm run check-links
 # copie dist/ para uma pasta vazia, crie .nojekyll, faça commit numa branch gh-pages e:
 git push -f origin gh-pages
-node scripts/verificar-publicado.ts https://srluther.github.io/CyanCode/
+node scripts/verificar-publicado.ts https://cyancodebr.github.io/
 ```
 
-No Git Bash do Windows, prefixe os comandos com `MSYS_NO_PATHCONV=1` para que `/CyanCode/` não vire caminho do Windows. Faça commit em `main` de `data/` atualizado também.
+No Git Bash do Windows, prefixe os comandos com `MSYS_NO_PATHCONV=1` para que `BASE_PATH` não vire caminho do Windows. Faça commit em `main` de `data/` atualizado também.
 
 **Voltar ao modo automático:** resolvida a pendência no GitHub, mude *Settings → Pages → Source* para **GitHub Actions**, execute *Actions → Publicar portal → Run workflow*, confira o job `verificar-publicado` e apague a branch `gh-pages`.
 

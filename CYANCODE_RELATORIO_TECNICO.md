@@ -4,7 +4,7 @@
 
 ## 1. Resumo executivo
 
-O portal CyanCode foi construído, testado, documentado e **publicado** em **https://srluther.github.io/CyanCode/** (repositório público `SrLuther/CyanCode`, autorizado pelo proprietário em 16/12/2026).
+O portal CyanCode foi construído, testado, documentado e **publicado** em **https://cyancodebr.github.io/** (repositório público `CyanCodeBR/CyanCodeBR.github.io`, da organização CyanCodeBR; publicação autorizada pelo proprietário em 16/12/2026). Ele foi publicado primeiro em `SrLuther/CyanCode` e depois transferido para a organização, para ter um endereço sem subdiretório. O nome "CyanCode" no GitHub já pertencia a outra conta.
 
 **Situação da publicação:** os workflows do GitHub Actions **não puderam rodar** porque a conta está bloqueada por uma pendência de cobrança no GitHub (mensagem: *"The job was not started because your account is locked due to a billing issue"*). Por isso o portal foi publicado **provisoriamente** a partir da branch `gh-pages`, com o site gerado localmente. Enquanto isso durar, **a sincronização automática não acontece**: novos releases só aparecem após uma publicação manual (`docs/MANUTENCAO.md`). Resolvida a pendência, basta voltar a fonte do Pages para "GitHub Actions" (seção 15).
 
@@ -113,7 +113,7 @@ CyanCode/
 - **GitHub Releases:** botão principal → `MultiScala-Planner-1.1.0-win-x64.zip` (SHA-256 `df58ca33…f46733`, confirmado pelo GitHub e pelo `.sha256` publicado).
 - **GitHub Actions/Pages:** workflows prontos; a ativação depende do repositório remoto.
 - **Google Forms:** integração pronta e desativada (`docs/GOOGLE_FORMS.md`).
-- **MultiScala:** menu com Página oficial, Enviar sugestões, Documentação, Histórico e Versões, apontando para `https://srluther.github.io/CyanCode/`.
+- **MultiScala:** menu com Página oficial, Enviar sugestões, Documentação, Histórico e Versões, apontando para `https://cyancodebr.github.io/`.
 
 ## 9. Resultados dos testes
 
@@ -132,7 +132,7 @@ CyanCode/
 | Responsividade | ✅ Sem rolagem horizontal em nenhuma página no celular; capturas inspecionadas visualmente |
 | Falhas da API | ✅ Rede, 500, 403/cota, cota quase esgotada, 404 de documento, JSON inválido, repositório privado: dados anteriores preservados em todos os casos |
 | Token | ✅ Teste confirma que o token nunca é gravado em disco |
-| Verificação do site publicado (`verificar-publicado.ts`) | ✅ contra o preview local e contra https://srluther.github.io/CyanCode/ (páginas principais, sitemap, robots, feed e logotipos com HTTP 200; endereço inexistente com 404) |
+| Verificação do site publicado (`verificar-publicado.ts`) | ✅ contra o preview local e contra https://cyancodebr.github.io/ (páginas principais, sitemap, robots, feed e logotipos com HTTP 200; endereço inexistente com 404) |
 | Workflows no GitHub Actions | ❌ não executados: conta bloqueada por pendência de cobrança no GitHub |
 | Painel de Problemas do VS Code | ✅ Nenhum erro ou aviso (pode cobrir só arquivos abertos) |
 | MultiScala: build Release do Planner, `dotnet format`, captura da janela | ✅ 0 avisos/erros; menu visível na barra de status |
@@ -163,7 +163,7 @@ CyanCode/
 
 ## 11. Riscos identificados
 
-- **Endereço do portal nos aplicativos:** o MultiScala aponta para `https://srluther.github.io/CyanCode/`. Se o repositório tiver outro nome, ajuste a constante `CyanCodeLinks.Portal` antes de lançar.
+- **Endereço do portal nos aplicativos:** o MultiScala aponta para `https://cyancodebr.github.io/`. Se o endereço mudar, ajuste a constante `CyanCodeLinks.Portal` antes de lançar.
 - **Commits automáticos de dados:** os contadores de downloads mudam com frequência e podem gerar até 4 commits por dia em `data/`.
 - **Token de dispatch:** tokens fine-grained expiram. Se expirar, a atualização volta a acontecer só pelo agendamento.
 - **Executável sem assinatura digital (MultiScala):** o portal informa isso, mas o aviso do SmartScreen continuará aparecendo.
@@ -189,7 +189,7 @@ CyanCode/
 
 ## 14. Endereço oficial do portal
 
-**https://srluther.github.io/CyanCode/** — repositório https://github.com/SrLuther/CyanCode. Publicado em 16/12/2026, provisoriamente pela branch `gh-pages` (seção 1).
+**https://cyancodebr.github.io/** — repositório https://github.com/CyanCodeBR/CyanCodeBR.github.io. Publicado em 16/12/2026, provisoriamente pela branch `gh-pages` (seção 1).
 
 ## 15. Procedimentos
 

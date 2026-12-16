@@ -12,7 +12,7 @@ Objetivo: cada aplicativo oferece acesso rápido ao portal **sem depender dele**
 
 ## Endereços estáveis
 
-Com `PORTAL` = endereço do portal (hoje previsto: `https://srluther.github.io/CyanCode/`) e `<slug>` = pasta do projeto em `projects/`:
+Com `PORTAL` = endereço do portal (`https://cyancodebr.github.io/`) e `<slug>` = pasta do projeto em `projects/`:
 
 | Item | URL |
 |---|---|
@@ -47,7 +47,7 @@ Implementado em `src/MultiScala.Planner/CyanCodeLinks.cs` (branch `feat/integrac
 ```csharp
 internal static class CyanCodeLinks
 {
-    public const string Portal = "https://srluther.github.io/CyanCode/";
+    public const string Portal = "https://cyancodebr.github.io/";
     public const string Projeto = "multiscala";
     public static string PaginaOficial => $"{Portal}projetos/{Projeto}/";
     public static string Sugestoes(string versao) => $"{Portal}feedback/{Projeto}/?versao={Uri.EscapeDataString(versao)}";
