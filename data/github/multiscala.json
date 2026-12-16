@@ -1,6 +1,6 @@
 {
   "versaoEsquema": 1,
-  "sincronizadoEm": "2026-12-16T11:47:04.741Z",
+  "sincronizadoEm": "2026-12-16T16:55:35.512Z",
   "repositorio": {
     "nomeCompleto": "SrLuther/MultiScala",
     "url": "https://github.com/SrLuther/MultiScala",
@@ -26,7 +26,7 @@
         {
           "nome": "MultiScala-Planner-1.1.0-win-x64.zip",
           "tamanho": 70945001,
-          "downloads": 0,
+          "downloads": 4,
           "url": "https://github.com/SrLuther/MultiScala/releases/download/v1.1.0/MultiScala-Planner-1.1.0-win-x64.zip",
           "sha256": "df58ca33349196c4792aeb8c23557b656fe5cd5008aa8e99402a8dfc97f46733",
           "papel": "principal"
@@ -34,7 +34,7 @@
         {
           "nome": "MultiScala-Planner-1.1.0-win-x64.zip.sha256",
           "tamanho": 104,
-          "downloads": 0,
+          "downloads": 4,
           "url": "https://github.com/SrLuther/MultiScala/releases/download/v1.1.0/MultiScala-Planner-1.1.0-win-x64.zip.sha256",
           "sha256": "b8aefa554cb4ea0b25cd1804495f489ee636546e1e56c9ad919c0e2f3436f857",
           "papel": "checksum"
@@ -55,7 +55,7 @@
         {
           "nome": "MultiScala-Planner-1.0.2-win-x64.zip",
           "tamanho": 70935038,
-          "downloads": 2,
+          "downloads": 4,
           "url": "https://github.com/SrLuther/MultiScala/releases/download/v1.0.2/MultiScala-Planner-1.0.2-win-x64.zip",
           "sha256": "badd8b5f235e3fac8a027036084f8a8394c1406c3e499e4d662c146bfb1d4416",
           "papel": "principal"
@@ -63,7 +63,7 @@
         {
           "nome": "MultiScala-Planner-1.0.2-win-x64.zip.sha256",
           "tamanho": 104,
-          "downloads": 1,
+          "downloads": 4,
           "url": "https://github.com/SrLuther/MultiScala/releases/download/v1.0.2/MultiScala-Planner-1.0.2-win-x64.zip.sha256",
           "sha256": "b8450a1704f8187c3b6c46639d9efd7476258b562074f67ace4dfa54362b11ad",
           "papel": "checksum"
