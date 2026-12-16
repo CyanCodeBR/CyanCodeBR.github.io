@@ -23,8 +23,8 @@ desenvolvedor:
 feedback:
   # Endereço público do formulário, terminando em /viewform
   # Ex.: https://docs.google.com/forms/d/e/<ID_DO_FORMULARIO>/viewform
-  url: ""
+  url: "https://docs.google.com/forms/d/e/1FAIpQLSdNT5XgqaEBXSZ5XTQ8PHVfF3Eul4Zlyb442af2j8o3NYnKlQ/viewform"
   # Identificadores dos campos para links pré-preenchidos (ex.: entry.123456789).
   campos:
-    projeto: ""
-    versao: ""
+    projeto: "entry.357741222"
+    versao: "entry.1169660473"

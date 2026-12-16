@@ -2,9 +2,18 @@
 
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versões seguem [SemVer](https://semver.org/lang/pt-BR/). A versão do portal fica em `package.json` e aparece no rodapé.
 
+## [Não lançado]
+
+### Adicionado
+- Central de Sugestões e Feedback ativa: formulário do Google Forms configurado em `site.config.yaml`, com projeto e versão pré-preenchidos.
+- `docs/modelos/criar-formulario.gs`: script do Google Apps Script que cria o formulário e a planilha de respostas.
+
+### Alterado
+- Endereço oficial: https://cyancodebr.github.io/ (repositório `CyanCodeBR/CyanCodeBR.github.io`).
+
 ## [0.1.0] - 2026-12-16
 
-Primeira versão do portal, ainda não publicada.
+Primeira versão do portal.
 
 ### Adicionado
 - Portal estático em Astro 7 + TypeScript: Início, Projetos (pesquisa e filtros), página por projeto (apresentação, galeria com ampliação, downloads, histórico, roadmap, documentação e suporte), Versões, Histórico, Documentação (com pesquisa), Downloads (com guia de verificação SHA-256), Novidades (com feed RSS), Sugestões e feedback, Sobre, Privacidade e 404.

@@ -1,4 +1,8 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { parse } from 'yaml';
+
+const feedback = (parse(readFileSync('site.config.yaml', 'utf8')) as { feedback: { url: string; campos: { projeto: string; versao: string } } }).feedback;
 
 test('tema: segue o sistema, alterna manualmente e persiste', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark' });
@@ -80,11 +84,40 @@ test('download principal aponta para o executável do release estável no GitHub
 });
 
 test('feedback sem formulário configurado não apresenta link funcional', async ({ page }) => {
+  test.skip(feedback.url !== '', 'formulário configurado em site.config.yaml');
   await page.goto('feedback/');
   await expect(page.getByText('Em configuração.', { exact: true })).toBeVisible();
   expect(await page.locator('a[href*="docs.google.com/forms"]').count()).toBe(0);
   await page.goto('feedback/multiscala/');
   await expect(page.getByText('ainda está em configuração')).toBeVisible();
+});
+
+test('feedback configurado abre o formulário com projeto e versão pré-preenchidos', async ({ page }) => {
+  test.skip(feedback.url === '', 'formulário ainda não configurado');
+  // Nada sai para a internet: as navegações para o Google são interceptadas e registradas.
+  const destinos: string[] = [];
+  await page.route('https://docs.google.com/**', (rota) => {
+    destinos.push(rota.request().url());
+    return rota.fulfill({ status: 200, contentType: 'text/html', body: '<title>formulário</title>' });
+  });
+
+  await page.goto('feedback/');
+  expect(await page.getByText('Em configuração.', { exact: true }).count()).toBe(0);
+
+  await page.goto('projetos/multiscala/');
+  const href = await page.getByRole('link', { name: /Enviar sugestão ou feedback/ }).first().getAttribute('href');
+  const urlBotao = new URL(href ?? '');
+  expect(urlBotao.origin + urlBotao.pathname).toBe(feedback.url);
+  expect(urlBotao.searchParams.get(feedback.campos.projeto)).toBe('MultiScala');
+  expect(urlBotao.searchParams.get(feedback.campos.versao)).toMatch(/^\d+\.\d+\.\d+$/);
+
+  await page.goto('feedback/multiscala/?versao=1.1.0');
+  await expect.poll(() => destinos.length).toBeGreaterThan(0);
+  const urlApp = new URL(destinos.at(-1) ?? '');
+  expect(urlApp.origin + urlApp.pathname).toBe(feedback.url);
+  expect(urlApp.searchParams.get('usp')).toBe('pp_url');
+  expect(urlApp.searchParams.get(feedback.campos.projeto)).toBe('MultiScala');
+  expect(urlApp.searchParams.get(feedback.campos.versao)).toBe('1.1.0');
 });
 
 test('links internos respeitam o subdiretório', async ({ page }) => {

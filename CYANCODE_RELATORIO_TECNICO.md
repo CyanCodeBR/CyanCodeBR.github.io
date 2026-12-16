@@ -15,7 +15,7 @@ Entregue:
 - três gatilhos de atualização (manual, a cada 6 h e por release via `repository_dispatch`);
 - identidade visual original com todas as variantes de logotipo;
 - MultiScala integrado com dados reais (já mostra a 1.1.0, publicada durante o trabalho e detectada pela sincronização);
-- integração com Google Forms preparada e desativada até a criação do formulário;
+- Central de Sugestões e Feedback no Google Forms, ativa, com projeto e versão pré-preenchidos (formulário criado pelo proprietário com o script `docs/modelos/criar-formulario.gs`);
 - menu "Portal CyanCode" no MultiScala, num branch local separado, não lançado.
 
 Verificações: 67 testes unitários, 100 testes E2E (+2 ignorados por plataforma), 0 erros de tipos e de lint, 0 vulnerabilidades no `npm audit`, 599 links internos e 20 externos válidos.
@@ -38,7 +38,7 @@ Site estático; os dados dinâmicos são obtidos no GitHub Actions e gravados em
 | Playwright 1.66 + axe-core | E2E, responsividade, acessibilidade |
 | ESLint 10 + typescript-eslint + eslint-plugin-astro | Lint |
 | GitHub Actions / Pages / Releases / API | Automação, hospedagem, distribuição, dados |
-| Google Forms + Sheets | Feedback (a configurar) |
+| Google Forms + Sheets | Feedback |
 
 Node.js ≥ 22.23 (o Astro 7 exige; CI em Node 24 via `.nvmrc`).
 
@@ -82,7 +82,7 @@ CyanCode/
 | Documentação: índice, pesquisa, código, tabelas, imagens, avisos, FAQ, instalação/atualização, sanitização | ✅ |
 | Novidades + RSS | ✅ |
 | Roadmap com 5 estados, curado, sem datas | ✅ |
-| Feedback via Google Forms com pré-preenchimento | ⚙️ Preparado; desativado até o formulário existir. |
+| Feedback via Google Forms com pré-preenchimento | ✅ Ativo; formulário público, sem login e sem coleta de e-mail, conferido. Teste E2E confirma o pré-preenchimento (sem acessar o Google). |
 | Integração GitHub (releases, pré-releases, rascunhos, assets, downloads, changelog, repositório) | ✅ |
 | Automação: validação, testes, sincronização, build, publicação; 3 gatilhos | ✅ Executada com sucesso no GitHub (push → sincronização, build, deploy e verificação). |
 | Tema claro/escuro automático, manual e persistente; movimento reduzido | ✅ |
@@ -112,7 +112,7 @@ CyanCode/
 - **GitHub API:** repositório, releases (paginação, rascunhos excluídos), digests SHA-256, arquivos `.sha256`, conteúdo de documentos na tag `v1.1.0`. Execução real bem-sucedida.
 - **GitHub Releases:** botão principal → `MultiScala-Planner-1.1.0-win-x64.zip` (SHA-256 `df58ca33…f46733`, confirmado pelo GitHub e pelo `.sha256` publicado).
 - **GitHub Actions/Pages:** workflows prontos; a ativação depende do repositório remoto.
-- **Google Forms:** integração pronta e desativada (`docs/GOOGLE_FORMS.md`).
+- **Google Forms:** formulário ativo; respostas vão para a planilha "Central de Sugestões — respostas" na conta Google do proprietário (`docs/GOOGLE_FORMS.md`).
 - **MultiScala:** menu com Página oficial, Enviar sugestões, Documentação, Histórico e Versões, apontando para `https://cyancodebr.github.io/`.
 
 ## 9. Resultados dos testes
@@ -120,7 +120,7 @@ CyanCode/
 | Verificação | Resultado |
 |---|---|
 | `npm ci` (instalação limpa) + `npm audit` | ✅ 0 vulnerabilidades (com o override de `css-what`, D10) |
-| Validação de configuração | ✅ 1 projeto válido; aviso esperado: formulário não configurado |
+| Validação de configuração | ✅ 1 projeto válido, sem avisos |
 | `astro check` (TypeScript) | ✅ 0 erros, 0 avisos, 0 dicas (60 arquivos) |
 | ESLint | ✅ 0 problemas |
 | Vitest | ✅ 67/67: regras de release (17), Markdown/sanitização (9), configuração/feedback/modelo (12), sincronização com falhas da API (9), workflows (20) |
@@ -173,12 +173,11 @@ CyanCode/
 
 1. Resolver a pendência de cobrança da conta pessoal no GitHub (não afeta o portal, que está na organização).
 2. Revisar os pull requests abertos pelo Dependabot.
-3. Criar o Google Forms e preencher `site.config.yaml` (`docs/GOOGLE_FORMS.md`).
-4. Configurar o `CYANCODE_DISPATCH_TOKEN` e o workflow de notificação no MultiScala (`docs/AUTOMACAO.md`).
-5. Revisar, commitar e lançar o branch `feat/integracao-cyancode` do MultiScala depois que o portal estiver no ar.
-6. Escolher uma licença para o código do portal (hoje `UNLICENSED`, ou seja, todos os direitos reservados).
-7. Executar o actionlint e testar em Firefox/Safari.
-8. Opcional: atualizar o README do MultiScala, que ainda diz "Versão atual: 1.0.2" na tag v1.1.0, e capturas da 1.1.0 (hoje as capturas são da 1.0.2, o que a página informa).
+3. Configurar o `CYANCODE_DISPATCH_TOKEN` e o workflow de notificação no MultiScala (`docs/AUTOMACAO.md`).
+4. Revisar, commitar e lançar o branch `feat/integracao-cyancode` do MultiScala (o portal já está no ar).
+5. Escolher uma licença para o código do portal (hoje `UNLICENSED`, ou seja, todos os direitos reservados).
+6. Executar o actionlint e testar em Firefox/Safari.
+7. Opcional: atualizar o README do MultiScala, que ainda diz "Versão atual: 1.0.2" na tag v1.1.0, e capturas da 1.1.0 (hoje as capturas são da 1.0.2, o que a página informa).
 
 ## 13. Limitações
 
