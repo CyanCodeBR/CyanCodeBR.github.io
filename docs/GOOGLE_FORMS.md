@@ -2,6 +2,10 @@
 
 O portal já está preparado. Enquanto `feedback.url` estiver vazio em `site.config.yaml`, todos os botões aparecem como **"em configuração"** e nenhum link de formulário é exibido.
 
+## Atalho: criar tudo com um script
+
+Cole `docs/modelos/criar-formulario.gs` em <https://script.google.com> (novo projeto), execute `criarFormulario` e autorize. O script cria o formulário e a planilha de respostas e escreve no registro de execução o bloco pronto para `site.config.yaml`, já com os identificadores dos campos. Depois disso, pule para a seção 3 e confira as configurações da seção 1 no formulário criado.
+
 ## 1. Criar o formulário
 
 1. Acesse <https://forms.google.com> com a conta que vai administrar as respostas e crie um formulário em branco.
