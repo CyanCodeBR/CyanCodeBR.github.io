@@ -28,6 +28,8 @@ Sem o segredo, o workflow do projeto apenas registra um aviso e termina com suce
 
 *Settings → Pages → Build and deployment → Source:* **GitHub Actions**. Para domínio próprio, configure-o na mesma tela; o build seguinte usa o novo endereço automaticamente.
 
+> **Estado em 16/12/2026:** o Actions está bloqueado na conta por pendência de cobrança e o Pages está temporariamente em "Deploy from a branch" (`gh-pages`). Veja "Publicação manual" em `docs/MANUTENCAO.md` e como voltar ao modo automático.
+
 ## Garantias
 
 - **Falha de sincronização não derruba o portal:** o passo `npm run sync` nunca falha o job; dados anteriores são mantidos e o erro aparece no resumo da execução e em `data/sync-status.json`.

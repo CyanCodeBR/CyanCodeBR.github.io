@@ -12,7 +12,9 @@ Cada entrada informa o agente, a data, o escopo e o que foi verificado. Alteraç
 - `CHANGELOG.md` — seção "Não lançado".
 Nenhuma regra de negócio, motor, validador, banco ou empacotamento foi alterado. A árvore principal `D:\DOC\MultScala` não foi modificada.
 
-**Ações externas:** apenas leitura (API pública do GitHub, downloads de pacotes npm e do Node.js portátil, conferidos por SHA-256). Nenhum repositório criado, nenhum push, nenhum release, nenhuma configuração alterada no GitHub.
+**Ações externas (construção):** apenas leitura (API pública do GitHub, downloads de pacotes npm e do Node.js portátil, conferidos por SHA-256).
+
+**Ações externas (publicação, autorizadas pelo proprietário em 16/12/2026):** criado o repositório público `SrLuther/CyanCode`; push da `main`; Pages ativado. Os workflows não rodaram (conta bloqueada por cobrança no GitHub Actions), então o site gerado localmente foi enviado à branch `gh-pages` e a fonte do Pages foi mudada para essa branch. Nenhum release criado; MultiScala não alterado no GitHub. Credencial usada: a do Git Credential Manager da máquina, sem gravá-la em arquivo.
 
 **Arquivos locais fora dos repositórios:** Node.js 24 portátil e capturas temporárias apenas na pasta temporária da sessão. A execução do MultiScala para capturas usou banco temporário com `--demo` (pode ter gravado um arquivo de log em `%LOCALAPPDATA%\MultiScala\`).
 

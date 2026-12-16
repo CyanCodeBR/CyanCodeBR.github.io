@@ -37,6 +37,23 @@
 2. `npm run verify` e os testes E2E.
 3. Commit e push na `main` → CI + publicação automáticas. A versão aparece no rodapé ("Portal vX.Y.Z").
 
+## Publicação manual (sem GitHub Actions)
+
+Use somente quando o GitHub Actions estiver indisponível (por exemplo, conta bloqueada por cobrança, como em 16/12/2026). Nesse modo o Pages publica a branch `gh-pages` (*Settings → Pages → Source: Deploy from a branch → gh-pages / root*).
+
+```bash
+npm run sync                      # opcional: atualiza data/ com os releases (GITHUB_TOKEN opcional)
+SITE_URL=https://srluther.github.io BASE_PATH=/CyanCode/ npm run build
+SITE_URL=https://srluther.github.io BASE_PATH=/CyanCode/ npm run check-links
+# copie dist/ para uma pasta vazia, crie .nojekyll, faça commit numa branch gh-pages e:
+git push -f origin gh-pages
+node scripts/verificar-publicado.ts https://srluther.github.io/CyanCode/
+```
+
+No Git Bash do Windows, prefixe os comandos com `MSYS_NO_PATHCONV=1` para que `/CyanCode/` não vire caminho do Windows. Faça commit em `main` de `data/` atualizado também.
+
+**Voltar ao modo automático:** resolvida a pendência no GitHub, mude *Settings → Pages → Source* para **GitHub Actions**, execute *Actions → Publicar portal → Run workflow*, confira o job `verificar-publicado` e apague a branch `gh-pages`.
+
 ## Recuperação
 
 | Situação | Ação |

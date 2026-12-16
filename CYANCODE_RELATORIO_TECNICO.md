@@ -4,7 +4,9 @@
 
 ## 1. Resumo executivo
 
-O portal CyanCode foi construído, testado e documentado **localmente** em `D:\DOC\CyanCode`, pronto para publicação no GitHub Pages. Ele **ainda não está publicado**: criar o repositório público e ativar o Pages exige autorização e credenciais do proprietário (seção 15).
+O portal CyanCode foi construído, testado, documentado e **publicado** em **https://srluther.github.io/CyanCode/** (repositório público `SrLuther/CyanCode`, autorizado pelo proprietário em 16/12/2026).
+
+**Situação da publicação:** os workflows do GitHub Actions **não puderam rodar** porque a conta está bloqueada por uma pendência de cobrança no GitHub (mensagem: *"The job was not started because your account is locked due to a billing issue"*). Por isso o portal foi publicado **provisoriamente** a partir da branch `gh-pages`, com o site gerado localmente. Enquanto isso durar, **a sincronização automática não acontece**: novos releases só aparecem após uma publicação manual (`docs/MANUTENCAO.md`). Resolvida a pendência, basta voltar a fonte do Pages para "GitHub Actions" (seção 15).
 
 Entregue:
 - site estático (Astro 7 + TypeScript) com as sete áreas pedidas, mais Privacidade, 404, sitemap, robots e feed RSS;
@@ -130,7 +132,8 @@ CyanCode/
 | Responsividade | ✅ Sem rolagem horizontal em nenhuma página no celular; capturas inspecionadas visualmente |
 | Falhas da API | ✅ Rede, 500, 403/cota, cota quase esgotada, 404 de documento, JSON inválido, repositório privado: dados anteriores preservados em todos os casos |
 | Token | ✅ Teste confirma que o token nunca é gravado em disco |
-| Verificação do site publicado (`verificar-publicado.ts`) | ✅ contra o preview local; ⏳ pendente contra o GitHub Pages |
+| Verificação do site publicado (`verificar-publicado.ts`) | ✅ contra o preview local e contra https://srluther.github.io/CyanCode/ (páginas principais, sitemap, robots, feed e logotipos com HTTP 200; endereço inexistente com 404) |
+| Workflows no GitHub Actions | ❌ não executados: conta bloqueada por pendência de cobrança no GitHub |
 | Painel de Problemas do VS Code | ✅ Nenhum erro ou aviso (pode cobrir só arquivos abertos) |
 | MultiScala: build Release do Planner, `dotnet format`, captura da janela | ✅ 0 avisos/erros; menu visível na barra de status |
 
@@ -168,8 +171,8 @@ CyanCode/
 
 ## 12. Pendências
 
-1. **Criar o repositório remoto e publicar** (requer autorização; seção 15).
-2. Ativar o Pages com a fonte "GitHub Actions" e executar o primeiro workflow; validar o site publicado.
+1. **Resolver a pendência de cobrança da conta no GitHub** (Settings → Billing). Sem isso o Actions não roda e o portal não se atualiza sozinho.
+2. Depois: mudar a fonte do Pages para "GitHub Actions", executar "Publicar portal", conferir `verificar-publicado` e apagar a branch `gh-pages` (`docs/MANUTENCAO.md`).
 3. Criar o Google Forms e preencher `site.config.yaml` (`docs/GOOGLE_FORMS.md`).
 4. Configurar o `CYANCODE_DISPATCH_TOKEN` e o workflow de notificação no MultiScala (`docs/AUTOMACAO.md`).
 5. Revisar, commitar e lançar o branch `feat/integracao-cyancode` do MultiScala depois que o portal estiver no ar.
@@ -186,7 +189,7 @@ CyanCode/
 
 ## 14. Endereço oficial do portal
 
-**Ainda não publicado.** Endereço previsto, se o repositório for `SrLuther/CyanCode`: `https://srluther.github.io/CyanCode/`.
+**https://srluther.github.io/CyanCode/** — repositório https://github.com/SrLuther/CyanCode. Publicado em 16/12/2026, provisoriamente pela branch `gh-pages` (seção 1).
 
 ## 15. Procedimentos
 
@@ -194,7 +197,7 @@ CyanCode/
 - **Publicar novas versões:** de um software, basta publicar o release no GitHub (o portal se atualiza sozinho); do portal, ver `docs/MANUTENCAO.md` (changelog, versão em `package.json`, `npm run verify`, push).
 - **Configurar o Google Forms:** `docs/GOOGLE_FORMS.md`.
 - **Manutenção e recuperação:** `docs/MANUTENCAO.md` e `docs/AUTOMACAO.md`.
-- **Primeira publicação:** criar o repositório público `SrLuther/CyanCode`; `git remote add origin …`; push da `main`; *Settings → Pages → Source: GitHub Actions*; executar "Publicar portal"; conferir o job `verificar-publicado`.
+- **Publicação manual e retorno ao modo automático:** `docs/MANUTENCAO.md`, seção "Publicação manual".
 
 ## 16. Recomendações futuras
 
