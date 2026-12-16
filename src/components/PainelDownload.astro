@@ -1,0 +1,203 @@
+---
+import type { Projeto } from '../lib/catalog.ts';
+import { formatarBytes, formatarData, formatarNumero, versaoDaTag } from '../lib/format.ts';
+import { arquivoPrincipal } from '../lib/releases.ts';
+import { rotas } from '../lib/url.ts';
+
+interface Props {
+  projeto: Projeto;
+  /** Exibe requisitos e instruções de instalação (página do projeto). */
+  completo?: boolean;
+  nivelTitulo?: 2 | 3;
+}
+const { projeto, completo = false, nivelTitulo = 3 } = Astro.props;
+const { config, estavel, experimental, releases, github } = projeto;
+const dist = config.distribuicao;
+const principal = arquivoPrincipal(estavel);
+const principalExp = arquivoPrincipal(experimental);
+const Titulo = `h${nivelTitulo}` as 'h2' | 'h3';
+const urlReleases = config.repositorio ? `https://github.com/${config.repositorio.dono}/${config.repositorio.nome}/releases` : null;
+---
+
+{
+  dist && (
+    <div class="painel-download">
+      {estavel && principal ? (
+        <div class="cartao bloco-estavel">
+          <Titulo class="titulo-download">
+            <span>{`${config.nome} ${versaoDaTag(estavel.tag)}`}</span> <span class="selo selo-estavel">Versão estável</span>
+          </Titulo>
+          <a class="botao botao-primario botao-grande" href={principal.url} download>
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <path d="M12 3v12m0 0-5-5m5 5 5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            Baixar {config.nome} {versaoDaTag(estavel.tag)}
+          </a>
+          <dl class="dados">
+            <dt>Arquivo</dt>
+            <dd>{principal.nome}</dd>
+            <dt>Tamanho</dt>
+            <dd>{formatarBytes(principal.tamanho)}</dd>
+            <dt>Lançamento</dt>
+            <dd>
+              <time datetime={estavel.publicadoEm}>{formatarData(estavel.publicadoEm)}</time>
+            </dd>
+            <dt>Sistema</dt>
+            <dd>{dist.sistema}</dd>
+            {dist.formato && (
+              <>
+                <dt>Formato</dt>
+                <dd>{dist.formato}</dd>
+              </>
+            )}
+            <dt>SHA-256</dt>
+            <dd>
+              {estavel.sha256Principal ? (
+                <code class="hash">{estavel.sha256Principal}</code>
+              ) : estavel.checksumDivergente ? (
+                <strong class="erro">Divergência entre o GitHub e o arquivo de verificação publicado. Não use este arquivo até a correção.</strong>
+              ) : (
+                <span class="texto-2">Não disponível para esta versão.</span>
+              )}
+            </dd>
+            <dt>Origem</dt>
+            <dd>
+              GitHub Releases — <a href={estavel.url} rel="noopener noreferrer">página oficial do release</a>
+            </dd>
+            <dt>Downloads</dt>
+            <dd>{formatarNumero(principal.downloads)} (desta versão, segundo o GitHub)</dd>
+          </dl>
+          <p class="pequeno links-download">
+            <a href={rotas.versoes(config.slug)}>Notas de lançamento e versões anteriores ({releases.length})</a>
+            {' · '}
+            <a href={`${rotas.downloads()}#verificar-integridade`}>Como verificar a integridade</a>
+          </p>
+        </div>
+      ) : (
+        <div class="alerta alerta-info">
+          <p>
+            {github
+              ? 'Ainda não há uma versão estável com arquivo para download.'
+              : 'As informações de download ainda não foram sincronizadas com o GitHub.'}
+          </p>
+          {urlReleases && (
+            <p>
+              <a href={urlReleases} rel="noopener noreferrer">Ver releases no GitHub</a>
+            </p>
+          )}
+        </div>
+      )}
+
+      {experimental && principalExp && (
+        <div class="cartao bloco-experimental">
+          <Titulo class="titulo-download">
+            <span>{`${config.nome} ${versaoDaTag(experimental.tag)}`}</span> <span class="selo selo-experimental">Experimental</span>
+          </Titulo>
+          <p class="texto-2 pequeno">Versão de testes, mais nova que a estável. Pode conter erros; não recomendada para uso em produção.</p>
+          <p>
+            <a class="botao botao-secundario" href={principalExp.url} download>
+              Baixar versão experimental ({formatarBytes(principalExp.tamanho)})
+            </a>
+          </p>
+          <p class="pequeno">
+            Publicada em <time datetime={experimental.publicadoEm}>{formatarData(experimental.publicadoEm)}</time>
+            {experimental.sha256Principal && (
+              <>
+                {' · '}SHA-256 <code class="hash">{experimental.sha256Principal}</code>
+              </>
+            )}
+          </p>
+        </div>
+      )}
+
+      {completo && (
+        <div class="grade-2 instrucoes">
+          {dist.requisitos.length > 0 && (
+            <div>
+              <h3>Requisitos mínimos</h3>
+              <ul>
+                {dist.requisitos.map((r) => (
+                  <li>{r}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {dist.instalacao.length > 0 && (
+            <div>
+              <h3>Instalação</h3>
+              <ol>
+                {dist.instalacao.map((r) => (
+                  <li>{r}</li>
+                ))}
+              </ol>
+            </div>
+          )}
+          {dist.atualizacao.length > 0 && (
+            <div>
+              <h3>Atualização</h3>
+              <ul>
+                {dist.atualizacao.map((r) => (
+                  <li>{r}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+          {dist.observacoes.length > 0 && (
+            <div>
+              <h3>Observações</h3>
+              <ul>
+                {dist.observacoes.map((r) => (
+                  <li>{r}</li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .painel-download {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .bloco-estavel {
+    border-color: color-mix(in srgb, var(--destaque) 45%, var(--borda));
+  }
+  .titulo-download {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    font-size: 1.3rem;
+  }
+  .bloco-estavel .botao {
+    margin-bottom: 1.25rem;
+    max-width: 100%;
+  }
+  .links-download {
+    margin: 1rem 0 0;
+  }
+  .erro {
+    color: var(--erro);
+  }
+  .instrucoes h3 {
+    font-size: 1.05rem;
+  }
+  .instrucoes ul,
+  .instrucoes ol {
+    padding-left: 1.3em;
+    margin: 0;
+  }
+  @media (max-width: 30rem) {
+    .painel-download :global(.dados) {
+      grid-template-columns: 1fr;
+      gap: 0 1rem;
+    }
+    .painel-download :global(.dados dd) {
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>

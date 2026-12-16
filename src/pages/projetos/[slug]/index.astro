@@ -1,0 +1,421 @@
+---
+import BotaoFeedback from '../../../components/BotaoFeedback.astro';
+import Galeria from '../../../components/Galeria.astro';
+import LogoProjeto from '../../../components/LogoProjeto.astro';
+import PainelDownload from '../../../components/PainelDownload.astro';
+import Roadmap from '../../../components/Roadmap.astro';
+import SeloStatus from '../../../components/SeloStatus.astro';
+import Base from '../../../layouts/Base.astro';
+import { projetosVisiveis, type Projeto } from '../../../lib/catalog.ts';
+import { documentosDoProjeto } from '../../../lib/docs.ts';
+import { formatarData, versaoDaTag } from '../../../lib/format.ts';
+import { renderizarMarkdown } from '../../../lib/markdown.ts';
+import { dividirChangelog } from '../../../lib/markdown.ts';
+import { lerDocumento } from '../../../lib/catalog.ts';
+import { rotas } from '../../../lib/url.ts';
+import { midia } from '../../../lib/midia.ts';
+import { getImage } from 'astro:assets';
+
+export function getStaticPaths() {
+  return projetosVisiveis().map((projeto) => ({ params: { slug: projeto.config.slug }, props: { projeto } }));
+}
+
+interface Props {
+  projeto: Projeto;
+}
+const { projeto } = Astro.props;
+const { config, estavel, atualizadoEm, urlRepositorio } = projeto;
+const docs = documentosDoProjeto(projeto);
+const changelogMd = config.changelog ? lerDocumento(config.slug, config.changelog) : null;
+const secoesChangelog = changelogMd ? dividirChangelog(changelogMd).filter((s) => !/^unreleased$|^não lançado$/i.test(s.versao)).slice(0, 2) : [];
+const contextoChangelog = projeto.github ? { repo: { nomeCompleto: projeto.github.repositorio.nomeCompleto, branch: projeto.github.refDocumentos } } : {};
+const changelogRecente = secoesChangelog.map((s) => ({ ...s, html: renderizarMarkdown(s.corpo, contextoChangelog).html }));
+const temGaleria = config.midia.capturas.length > 0;
+const logo = midia(config.slug, config.midia.logo);
+const imagemOg = logo ? (await getImage({ src: logo, width: 1200, format: 'jpeg', quality: 82 })).src : undefined;
+const comunidade = config.roadmap.filter((r) => r.origem === 'comunidade' && r.status === 'concluido');
+const indice = [
+  ['apresentacao', 'Apresentação'],
+  ...(temGaleria ? [['galeria', 'Galeria']] : []),
+  ...(config.distribuicao ? [['downloads', 'Downloads']] : []),
+  ['historico', 'Histórico'],
+  ['documentacao', 'Documentação e suporte'],
+];
+---
+
+<Base titulo={config.nome} descricao={config.resumo} imagem={imagemOg} imagemAlt={config.midia.logoAlt}>
+  <article style={config.cores ? `--cor-projeto:${config.cores.primaria}` : undefined}>
+    <header class="projeto-topo">
+      <div class="container projeto-topo-grade">
+        <div>
+          <nav class="trilha pequeno" aria-label="Trilha de navegação">
+            <a href={rotas.projetos()}>Projetos</a> <span aria-hidden="true">/</span> <span aria-current="page">{config.nome}</span>
+          </nav>
+          <h1>{config.nome}</h1>
+          <p class="subtitulo">{config.resumo}</p>
+          <div class="selos">
+            <SeloStatus status={config.status} />
+            <span class="selo selo-categoria">{config.categoria}</span>
+            {estavel && <span class="selo selo-categoria">Versão {versaoDaTag(estavel.tag)}</span>}
+            {config.licenca && <span class="selo selo-categoria">Licença {config.licenca.nome}</span>}
+          </div>
+          {
+            atualizadoEm && (
+              <p class="pequeno texto-2">
+                Última atualização: <time datetime={atualizadoEm}>{formatarData(atualizadoEm)}</time>
+              </p>
+            )
+          }
+          <div class="botoes">
+            {config.distribuicao && <a class="botao botao-primario" href="#downloads">Baixar</a>}
+            {urlRepositorio && (
+              <a class="botao botao-secundario" href={urlRepositorio} rel="noopener noreferrer">
+                Código-fonte no GitHub
+              </a>
+            )}
+          </div>
+        </div>
+        <LogoProjeto projeto={projeto} largura={720} prioridade />
+      </div>
+    </header>
+
+    <nav class="indice-projeto" aria-label="Seções da página">
+      <div class="container">
+        <ul>
+          {
+            indice.map(([id, rotulo]) => (
+              <li>
+                <a href={`#${id}`}>{rotulo}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </nav>
+
+    <section id="apresentacao" class="secao" aria-labelledby="t-apresentacao">
+      <div class="container">
+        <h2 id="t-apresentacao">Apresentação</h2>
+        <div class="grade-2">
+          <div>
+            <p>{config.descricao}</p>
+            {
+              config.finalidade && (
+                <>
+                  <h3>Finalidade</h3>
+                  <p>{config.finalidade}</p>
+                </>
+              )
+            }
+            {
+              config.publicoAlvo && (
+                <>
+                  <h3>Público-alvo</h3>
+                  <p>{config.publicoAlvo}</p>
+                </>
+              )
+            }
+          </div>
+          {
+            config.diferenciais.length > 0 && (
+              <div class="cartao">
+                <h3>Diferenciais</h3>
+                <ul class="lista-check">
+                  {config.diferenciais.map((d) => (
+                    <li>{d}</li>
+                  ))}
+                </ul>
+              </div>
+            )
+          }
+        </div>
+
+        {
+          config.funcionalidades.length > 0 && (
+            <>
+              <h3 class="titulo-func">Principais funcionalidades</h3>
+              <ul class="funcionalidades">
+                {config.funcionalidades.map((f) => (
+                  <li class="cartao">
+                    <strong>{f.titulo}</strong>
+                    <p class="texto-2">{f.descricao}</p>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        }
+        {
+          config.aviso && (
+            <div class="alerta aviso-projeto">
+              <p>
+                <strong>Importante:</strong> {config.aviso}
+              </p>
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    {
+      temGaleria && (
+        <section id="galeria" class="secao secao-alt" aria-labelledby="t-galeria">
+          <div class="container">
+            <h2 id="t-galeria">Galeria</h2>
+            {config.midia.observacaoCapturas && <p class="texto-2 pequeno">{config.midia.observacaoCapturas}</p>}
+            <Galeria projeto={projeto} />
+          </div>
+        </section>
+      )
+    }
+
+    {
+      config.distribuicao && (
+        <section id="downloads" class="secao" aria-labelledby="t-downloads">
+          <div class="container">
+            <h2 id="t-downloads">Downloads</h2>
+            <PainelDownload projeto={projeto} completo />
+          </div>
+        </section>
+      )
+    }
+
+    <section id="historico" class="secao secao-alt" aria-labelledby="t-historico">
+      <div class="container">
+        <div class="secao-cabecalho">
+          <h2 id="t-historico">Histórico de desenvolvimento</h2>
+          <a href={rotas.historico(config.slug)}>Changelog completo →</a>
+        </div>
+        <div class="grade-2">
+          <div>
+            <h3>Mudanças recentes</h3>
+            {
+              changelogRecente.length === 0 ? (
+                <p class="texto-2">Changelog ainda não disponível.</p>
+              ) : (
+                changelogRecente.map((s) => (
+                  <details class="cartao changelog-item" open={s === changelogRecente[0]}>
+                    <summary>{s.cabecalho}</summary>
+                    <div class="prosa" set:html={s.html} />
+                  </details>
+                ))
+              )
+            }
+          </div>
+          <div>
+            <h3>Roadmap</h3>
+            <Roadmap itens={config.roadmap} />
+            {
+              comunidade.length > 0 && (
+                <p class="pequeno">{comunidade.length} melhoria(s) concluída(s) a partir de sugestões da comunidade.</p>
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="documentacao" class="secao" aria-labelledby="t-docs">
+      <div class="container">
+        <h2 id="t-docs">Documentação e suporte</h2>
+        <div class="grade-2">
+          <ul class="lista-docs">
+            {
+              docs.map((d) => (
+                <li>
+                  <a class="cartao" href={rotas.doc(config.slug, d.slug)}>
+                    <strong>{d.titulo}</strong>
+                    <span class="pequeno texto-2">{d.origem === 'repo' ? 'Do repositório oficial' : 'Guia do portal'}</span>
+                  </a>
+                </li>
+              ))
+            }
+            <li>
+              <a class="cartao" href={rotas.versoes(config.slug)}>
+                <strong>Versões e notas de lançamento</strong>
+                <span class="pequeno texto-2">Todas as versões publicadas</span>
+              </a>
+            </li>
+          </ul>
+          <div class="cartao">
+            <h3>Informações técnicas</h3>
+            <dl class="dados">
+              {
+                config.licenca && (
+                  <>
+                    <dt>Licença</dt>
+                    <dd>{config.licenca.url ? <a href={config.licenca.url} rel="noopener noreferrer">{config.licenca.nome}</a> : config.licenca.nome}</dd>
+                  </>
+                )
+              }
+              {
+                projeto.github?.repositorio.linguagem && (
+                  <>
+                    <dt>Linguagem</dt>
+                    <dd>{projeto.github.repositorio.linguagem}</dd>
+                  </>
+                )
+              }
+              {
+                config.distribuicao && (
+                  <>
+                    <dt>Sistema</dt>
+                    <dd>{config.distribuicao.sistema}</dd>
+                  </>
+                )
+              }
+              {
+                urlRepositorio && (
+                  <>
+                    <dt>Código-fonte</dt>
+                    <dd>
+                      <a href={urlRepositorio} rel="noopener noreferrer">{projeto.github?.repositorio.nomeCompleto ?? urlRepositorio}</a>
+                    </dd>
+                  </>
+                )
+              }
+            </dl>
+            <h3 class="titulo-feedback">Sugestões e feedback</h3>
+            <p class="texto-2 pequeno">Envie ideias, críticas ou relatos de erro sobre o {config.nome}, de forma anônima.</p>
+            <BotaoFeedback projeto={config.feedback?.opcaoFormulario ?? config.nome} versao={estavel ? versaoDaTag(estavel.tag) : undefined} />
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .projeto-topo {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+    background:
+      radial-gradient(50rem 25rem at 85% 0%, color-mix(in srgb, var(--cor-projeto, var(--cc-ciano)) 16%, transparent), transparent 70%),
+      var(--bg);
+    border-bottom: 3px solid var(--cor-projeto, var(--cc-ciano));
+  }
+  .projeto-topo-grade {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+  }
+  @media (max-width: 52rem) {
+    .projeto-topo-grade {
+      grid-template-columns: 1fr;
+    }
+  }
+  .trilha {
+    margin-bottom: 1rem;
+    color: var(--texto-2);
+  }
+  .selos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+  .indice-projeto {
+    position: sticky;
+    top: 4rem;
+    z-index: 10;
+    background: var(--bg);
+    border-bottom: 1px solid var(--borda);
+  }
+  .indice-projeto ul {
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem 0;
+    scrollbar-width: thin;
+  }
+  .indice-projeto a {
+    display: block;
+    white-space: nowrap;
+    padding: 0.45rem 0.75rem;
+    border-radius: var(--raio-p);
+    color: var(--texto-2);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .indice-projeto a:hover {
+    color: var(--destaque);
+    background: var(--destaque-suave);
+  }
+  .lista-check {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .lista-check li {
+    padding-left: 1.6rem;
+    position: relative;
+  }
+  .lista-check li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--destaque);
+    font-weight: 700;
+  }
+  .titulo-func {
+    margin-top: 2rem;
+  }
+  .funcionalidades {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  }
+  .funcionalidades li {
+    box-shadow: none;
+    padding: 1.1rem 1.25rem;
+  }
+  .funcionalidades p {
+    margin: 0.3rem 0 0;
+  }
+  .aviso-projeto {
+    margin-top: 1.5rem;
+  }
+  .changelog-item {
+    margin-bottom: 0.75rem;
+    padding: 0.9rem 1.1rem;
+    box-shadow: none;
+  }
+  .changelog-item summary {
+    cursor: pointer;
+    font-weight: 500;
+  }
+  .changelog-item .prosa {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+  }
+  .lista-docs {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    align-content: start;
+  }
+  .lista-docs a {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 1rem 1.25rem;
+    text-decoration: none;
+    color: var(--texto);
+    box-shadow: none;
+  }
+  .lista-docs a:hover {
+    border-color: var(--destaque);
+  }
+  .titulo-feedback {
+    margin-top: 1.5rem;
+  }
+</style>

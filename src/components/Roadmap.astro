@@ -1,0 +1,78 @@
+---
+import { ROTULO_ROADMAP } from '../lib/format.ts';
+import { STATUS_ROADMAP, type ProjectConfig } from '../lib/schema.ts';
+
+interface Props {
+  itens: ProjectConfig['roadmap'];
+}
+const { itens } = Astro.props;
+const colunas = STATUS_ROADMAP.map((s) => ({ status: s, itens: itens.filter((i) => i.status === s) })).filter((c) => c.itens.length > 0);
+---
+
+{
+  itens.length === 0 ? (
+    <p class="texto-2">O roadmap deste projeto ainda não foi publicado.</p>
+  ) : (
+    <div class="roadmap">
+      {colunas.map((c) => (
+        <section class="coluna" aria-labelledby={`roadmap-${c.status}`}>
+          <h3 id={`roadmap-${c.status}`}>
+            <span class:list={['selo', `selo-${c.status}`]}>{ROTULO_ROADMAP[c.status]}</span>
+            <span class="texto-2 pequeno">({c.itens.length})</span>
+          </h3>
+          <ul>
+            {c.itens.map((i) => (
+              <li class="cartao item">
+                <p class="item-titulo">{i.titulo}</p>
+                {i.descricao && <p class="texto-2 pequeno">{i.descricao}</p>}
+                <p class="pequeno texto-2 item-meta">
+                  {i.origem === 'comunidade' ? 'Sugestão da comunidade' : 'Planejamento interno'}
+                  {i.versao && <> · Versão {i.versao}</>}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  )
+}
+<p class="pequeno texto-2 nota">O roadmap mostra apenas itens selecionados pelo desenvolvedor e não estabelece datas de entrega.</p>
+
+<style>
+  .roadmap {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    align-items: start;
+  }
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .item {
+    padding: 1rem;
+    box-shadow: none;
+  }
+  .item p {
+    margin: 0;
+  }
+  .item-titulo {
+    font-weight: 500;
+  }
+  .item-meta {
+    margin-top: 0.4rem !important;
+  }
+  .nota {
+    margin-top: 1rem;
+  }
+</style>

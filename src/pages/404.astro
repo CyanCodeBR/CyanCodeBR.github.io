@@ -1,0 +1,41 @@
+---
+import Logo from '../components/Logo.astro';
+import Base from '../layouts/Base.astro';
+import { rotas } from '../lib/url.ts';
+---
+
+<Base titulo="Página não encontrada" semIndice>
+  <section class="secao">
+    <div class="container erro-404">
+      <Logo tamanho={80} class="animado" />
+      <p class="codigo" aria-hidden="true">404</p>
+      <h1>Página não encontrada</h1>
+      <p class="subtitulo">O endereço pode ter mudado ou não existir mais.</p>
+      <div class="botoes">
+        <a class="botao botao-primario" href={rotas.inicio()}>Ir para o início</a>
+        <a class="botao botao-secundario" href={rotas.projetos()}>Ver projetos</a>
+        <a class="botao botao-secundario" href={rotas.downloads()}>Downloads</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .erro-404 {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .codigo {
+    font-family: var(--fonte-mono);
+    font-size: 4rem;
+    font-weight: 700;
+    color: var(--destaque);
+    margin: 0.5rem 0 0;
+    line-height: 1;
+  }
+  .botoes {
+    justify-content: center;
+  }
+</style>

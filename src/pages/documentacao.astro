@@ -1,0 +1,158 @@
+---
+import Base from '../layouts/Base.astro';
+import { projetosVisiveis } from '../lib/catalog.ts';
+import { documentosDoProjeto } from '../lib/docs.ts';
+import { rotas } from '../lib/url.ts';
+
+const grupos = projetosVisiveis().map((p) => ({ projeto: p, docs: documentosDoProjeto(p) }));
+const indiceBusca = grupos.flatMap(({ projeto, docs }) =>
+  docs
+    .filter((d) => d.conteudo)
+    .map((d) => ({
+      projeto: projeto.config.nome,
+      titulo: d.titulo,
+      url: rotas.doc(projeto.config.slug, d.slug),
+      secoes: d.conteudo?.titulos.map((t) => ({ texto: t.texto, id: t.id })) ?? [],
+      texto: d.conteudo?.texto.slice(0, 20000) ?? '',
+    })),
+);
+---
+
+<Base titulo="Documentação" descricao="Central de ajuda dos projetos CyanCode: manuais, guias de instalação e atualização, perguntas frequentes e informações técnicas.">
+  <section class="secao">
+    <div class="container">
+      <h1>Documentação</h1>
+      <p class="subtitulo">Manuais, guias e perguntas frequentes de cada projeto, mantidos junto ao código-fonte sempre que possível.</p>
+
+      <div class="busca cartao" data-busca-docs hidden>
+        <div class="campo">
+          <label for="busca-docs">Pesquisar na documentação</label>
+          <input id="busca-docs" type="search" placeholder="Ex.: instalação, banco de dados, feriados" autocomplete="off" />
+        </div>
+        <p class="pequeno texto-2" aria-live="polite" data-resumo></p>
+        <ol class="resultados" data-resultados></ol>
+      </div>
+
+      {
+        grupos.map(({ projeto, docs }) => (
+          <section class="grupo" aria-labelledby={`docs-${projeto.config.slug}`}>
+            <h2 id={`docs-${projeto.config.slug}`}>{projeto.config.nome}</h2>
+            <ul class="lista">
+              {docs.map((d) => (
+                <li>
+                  <a class="cartao" href={rotas.doc(projeto.config.slug, d.slug)}>
+                    <strong>{d.titulo}</strong>
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a class="cartao" href={rotas.historico(projeto.config.slug)}>
+                  <strong>Changelog e roadmap</strong>
+                </a>
+              </li>
+              {projeto.config.repositorio && (
+                <li>
+                  <a class="cartao" href={rotas.versoes(projeto.config.slug)}>
+                    <strong>Versões e notas de lançamento</strong>
+                  </a>
+                </li>
+              )}
+            </ul>
+          </section>
+        ))
+      }
+    </div>
+  </section>
+  <script type="application/json" id="indice-docs" set:html={JSON.stringify(indiceBusca).replace(/</g, '\\u003c')} />
+</Base>
+
+<script>
+  interface Item {
+    projeto: string;
+    titulo: string;
+    url: string;
+    secoes: { texto: string; id: string }[];
+    texto: string;
+  }
+  const caixa = document.querySelector<HTMLElement>('[data-busca-docs]');
+  const entrada = document.querySelector<HTMLInputElement>('#busca-docs');
+  const lista = document.querySelector<HTMLOListElement>('[data-resultados]');
+  const resumo = document.querySelector<HTMLElement>('[data-resumo]');
+  const fonte = document.getElementById('indice-docs');
+  if (caixa && entrada && lista && resumo && fonte) {
+    caixa.hidden = false;
+    const itens = JSON.parse(fonte.textContent ?? '[]') as Item[];
+    const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const preparados = itens.map((i) => ({ ...i, n: norm(`${i.titulo} ${i.texto}`) }));
+
+    const trecho = (texto: string, termo: string) => {
+      const pos = norm(texto).indexOf(termo);
+      if (pos < 0) return '';
+      const ini = Math.max(0, pos - 60);
+      return `${ini > 0 ? '…' : ''}${texto.slice(ini, pos + termo.length + 90)}…`;
+    };
+
+    entrada.addEventListener('input', () => {
+      const termo = norm(entrada.value.trim());
+      lista.replaceChildren();
+      if (termo.length < 2) {
+        resumo.textContent = '';
+        return;
+      }
+      const achados = preparados.filter((i) => i.n.includes(termo));
+      resumo.textContent = achados.length ? `${achados.length} documento(s) encontrado(s).` : 'Nenhum resultado.';
+      for (const a of achados) {
+        const li = document.createElement('li');
+        const secao = a.secoes.find((s) => norm(s.texto).includes(termo));
+        const link = document.createElement('a');
+        link.href = secao ? `${a.url}#${secao.id}` : a.url;
+        link.textContent = `${a.titulo}${secao ? ` › ${secao.texto}` : ''}`;
+        const meta = document.createElement('span');
+        meta.className = 'pequeno texto-2';
+        meta.textContent = ` — ${a.projeto}`;
+        const p = document.createElement('p');
+        p.className = 'pequeno texto-2';
+        p.textContent = trecho(a.texto, termo);
+        li.append(link, meta, p);
+        lista.append(li);
+      }
+    });
+  }
+</script>
+
+<style>
+  .busca {
+    margin-block: 1.5rem 2rem;
+  }
+  .resultados {
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+  .resultados :global(li) {
+    margin-bottom: 0.6rem;
+  }
+  .resultados :global(p) {
+    margin: 0.15rem 0 0;
+  }
+  .grupo {
+    margin-top: 2rem;
+  }
+  .lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  }
+  .lista a {
+    display: block;
+    color: var(--texto);
+    text-decoration: none;
+    box-shadow: none;
+    height: 100%;
+  }
+  .lista a:hover {
+    border-color: var(--destaque);
+  }
+</style>

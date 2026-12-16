@@ -1,0 +1,121 @@
+---
+import Logo from '../components/Logo.astro';
+import Base from '../layouts/Base.astro';
+import { catalogo } from '../lib/catalog.ts';
+import { rotas, url } from '../lib/url.ts';
+
+const { site } = catalogo();
+const variantes = [
+  ['principal', 'Logotipo principal'],
+  ['horizontal', 'Versão horizontal'],
+  ['simbolo', 'Símbolo'],
+] as const;
+---
+
+<Base titulo="Sobre" descricao={`Sobre a ${site.nome}: ${site.slogan}`}>
+  <section class="secao">
+    <div class="container sobre">
+      <div class="prosa">
+        <h1>Sobre a {site.nome}</h1>
+        <p class="subtitulo">{site.descricao}</p>
+
+        <h2>O nome</h2>
+        <p>
+          <strong>CyanCode</strong> une duas palavras em inglês: <em>cyan</em>, a cor ciano que identifica o desenvolvedor, e <em>code</em>, o código que dá forma a cada projeto. O slogan resume a
+          proposta: <strong>{site.slogan}</strong>
+        </p>
+
+        <h2>O que você encontra aqui</h2>
+        <ul>
+          <li><a href={rotas.projetos()}>Projetos</a> com apresentação, galeria, funcionalidades e roadmap.</li>
+          <li><a href={rotas.downloads()}>Downloads oficiais</a> com versão, data, tamanho e código SHA-256.</li>
+          <li><a href={rotas.documentacao()}>Documentação</a> mantida junto ao código-fonte.</li>
+          <li><a href={rotas.novidades()}>Novidades</a> atualizadas automaticamente a cada lançamento.</li>
+          <li>Uma <a href={rotas.feedback()}>Central de Sugestões e Feedback</a> anônima.</li>
+        </ul>
+
+        <h2>Desenvolvedor</h2>
+        <p>
+          Os projetos são desenvolvidos por <strong>{site.desenvolvedor.nome}</strong>. O código-fonte público está no perfil
+          <a href={`https://github.com/${site.github.usuario}`} rel="noopener noreferrer">{site.github.usuario}</a> no GitHub.
+        </p>
+
+        <h2>Como o portal funciona</h2>
+        <p>
+          O portal é um site estático hospedado no GitHub Pages. Versões, downloads, changelogs e documentação são sincronizados automaticamente com os repositórios de cada projeto por meio do
+          GitHub Actions — sem servidor próprio e sem banco de dados.
+        </p>
+      </div>
+
+      <section class="identidade" aria-labelledby="t-identidade">
+        <h2 id="t-identidade">Identidade visual</h2>
+        <div class="simbolo-grande cartao"><Logo tamanho={120} rotulo="Símbolo CyanCode" /></div>
+        <p class="texto-2 pequeno">Dois “C” concêntricos e um cursor de texto: o código sendo escrito.</p>
+        <ul class="paleta">
+          <li><span style="background:#00BCD4"></span>Ciano <code>#00BCD4</code></li>
+          <li><span style="background:#00E5FF"></span>Ciano luminoso <code>#00E5FF</code></li>
+          <li><span style="background:#0B1120"></span>Preto azulado <code>#0B1120</code></li>
+          <li><span style="background:#111827"></span>Azul-marinho <code>#111827</code></li>
+          <li><span style="background:#F8FAFC"></span>Branco suave <code>#F8FAFC</code></li>
+          <li><span style="background:#94A3B8"></span>Cinza azulado <code>#94A3B8</code></li>
+        </ul>
+        <h3>Arquivos do logotipo</h3>
+        <ul class="arquivos pequeno">
+          {
+            variantes.map(([id, nome]) => (
+              <li>
+                {nome}: <a href={url(`brand/cyancode-${id}-escuro.svg`)}>SVG fundo escuro</a> · <a href={url(`brand/cyancode-${id}-claro.svg`)}>SVG fundo claro</a> ·{' '}
+                <a href={url(`brand/cyancode-${id}-mono.svg`)}>monocromático</a> · <a href={url(`brand/cyancode-${id}-escuro.png`)}>PNG</a>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .sobre {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+  @media (max-width: 56rem) {
+    .sobre {
+      grid-template-columns: 1fr;
+    }
+  }
+  .simbolo-grande {
+    display: grid;
+    place-items: center;
+    padding: 2rem;
+    background:
+      radial-gradient(circle at center, var(--destaque-suave), transparent 70%),
+      var(--superficie);
+  }
+  .paleta {
+    list-style: none;
+    margin: 1rem 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .paleta li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .paleta span {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 6px;
+    border: 1px solid var(--borda-forte);
+  }
+  .arquivos {
+    padding-left: 1.1rem;
+  }
+  .arquivos li {
+    margin-bottom: 0.4rem;
+  }
+</style>

@@ -1,0 +1,104 @@
+---
+import CartaoProjeto from '../../components/CartaoProjeto.astro';
+import Base from '../../layouts/Base.astro';
+import { projetosVisiveis } from '../../lib/catalog.ts';
+import { ROTULO_STATUS } from '../../lib/format.ts';
+import { STATUS_PROJETO } from '../../lib/schema.ts';
+
+const projetos = [...projetosVisiveis()].sort((a, b) => a.config.nome.localeCompare(b.config.nome, 'pt-BR'));
+const categorias = [...new Set(projetos.map((p) => p.config.categoria))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+---
+
+<Base titulo="Projetos" descricao="Catálogo de projetos CyanCode: pesquise e filtre por categoria e situação do desenvolvimento.">
+  <section class="secao">
+    <div class="container">
+      <h1>Projetos</h1>
+      <p class="subtitulo">Softwares desenvolvidos e distribuídos pela CyanCode.</p>
+
+      <form class="filtros cartao" role="search" aria-label="Pesquisar e filtrar projetos" data-filtros hidden>
+        <div class="campo">
+          <label for="busca">Pesquisar</label>
+          <input id="busca" type="search" name="busca" placeholder="Nome, descrição ou categoria" autocomplete="off" />
+        </div>
+        <div class="campo">
+          <label for="categoria">Categoria</label>
+          <select id="categoria" name="categoria">
+            <option value="">Todas</option>
+            {categorias.map((c) => <option value={c}>{c}</option>)}
+          </select>
+        </div>
+        <div class="campo">
+          <label for="situacao">Situação</label>
+          <select id="situacao" name="situacao">
+            <option value="">Todas</option>
+            {STATUS_PROJETO.map((s) => <option value={s}>{ROTULO_STATUS[s]}</option>)}
+          </select>
+        </div>
+      </form>
+
+      <p class="pequeno texto-2" aria-live="polite" data-contagem>{projetos.length} {projetos.length === 1 ? 'projeto' : 'projetos'}</p>
+
+      {
+        projetos.length === 0 ? (
+          <p>Nenhum projeto publicado ainda.</p>
+        ) : (
+          <div class="grade" data-lista>
+            {projetos.map((p) => (
+              <CartaoProjeto projeto={p} nivelTitulo={2} />
+            ))}
+          </div>
+        )
+      }
+      <p class="vazio alerta" data-vazio hidden>Nenhum projeto corresponde aos filtros escolhidos.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-filtros]');
+  const cartoes = [...document.querySelectorAll<HTMLElement>('[data-projeto]')];
+  const contagem = document.querySelector<HTMLElement>('[data-contagem]');
+  const vazio = document.querySelector<HTMLElement>('[data-vazio]');
+
+  if (form) {
+    form.hidden = false;
+    const normalizar = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim();
+    const aplicar = () => {
+      const dados = new FormData(form);
+      const busca = normalizar(String(dados.get('busca') ?? ''));
+      const categoria = String(dados.get('categoria') ?? '');
+      const situacao = String(dados.get('situacao') ?? '');
+      let visiveis = 0;
+      for (const c of cartoes) {
+        const ok =
+          (!busca || normalizar(c.dataset.busca ?? '').includes(busca)) &&
+          (!categoria || c.dataset.categoria === categoria) &&
+          (!situacao || c.dataset.status === situacao);
+        c.hidden = !ok;
+        if (ok) visiveis++;
+      }
+      if (contagem) contagem.textContent = `${visiveis} ${visiveis === 1 ? 'projeto' : 'projetos'}`;
+      if (vazio) vazio.hidden = visiveis > 0;
+    };
+    form.addEventListener('input', aplicar);
+    form.addEventListener('submit', (e) => e.preventDefault());
+  }
+</script>
+
+<style>
+  .filtros {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: 2fr 1fr 1fr;
+    margin-block: 1.5rem 0.75rem;
+    padding: 1.25rem;
+  }
+  @media (max-width: 48rem) {
+    .filtros {
+      grid-template-columns: 1fr;
+    }
+  }
+  .vazio {
+    margin-top: 1rem;
+  }
+</style>

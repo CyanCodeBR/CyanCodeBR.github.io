@@ -1,0 +1,82 @@
+---
+import PainelDownload from '../components/PainelDownload.astro';
+import Base from '../layouts/Base.astro';
+import { projetosVisiveis } from '../lib/catalog.ts';
+import { rotas } from '../lib/url.ts';
+
+const projetos = projetosVisiveis().filter((p) => p.config.distribuicao);
+---
+
+<Base titulo="Downloads" descricao="Downloads oficiais dos projetos CyanCode, com versão, tamanho, data e código SHA-256 para verificação.">
+  <section class="secao">
+    <div class="container">
+      <h1>Downloads</h1>
+      <p class="subtitulo">
+        Todos os arquivos são distribuídos pelo GitHub Releases, a origem oficial. O botão principal sempre aponta para o arquivo do programa na versão estável mais recente.
+      </p>
+
+      {projetos.length === 0 && <p class="alerta alerta-info">Nenhum download disponível no momento.</p>}
+      {
+        projetos.map((p) => (
+          <section class="bloco-projeto" aria-labelledby={`dl-${p.config.slug}`}>
+            <h2 id={`dl-${p.config.slug}`}>
+              <a href={rotas.projeto(p.config.slug)}>{p.config.nome}</a>
+            </h2>
+            <p class="texto-2">{p.config.resumo}</p>
+            <PainelDownload projeto={p} />
+          </section>
+        ))
+      }
+
+      <section id="verificar-integridade" class="cartao integridade" aria-labelledby="t-integridade">
+        <h2 id="t-integridade">Como verificar a integridade de um arquivo</h2>
+        <p>
+          O código <strong>SHA-256</strong> é uma "impressão digital" do arquivo. Se o código calculado no seu computador for idêntico ao exibido aqui, o arquivo é exatamente o que foi publicado — sem
+          corrupção no download nem alterações por terceiros.
+        </p>
+        <div class="grade-2">
+          <div>
+            <h3>Windows (PowerShell)</h3>
+            <pre tabindex="0"><code>Get-FileHash -Algorithm SHA256 .\nome-do-arquivo.zip</code></pre>
+          </div>
+          <div>
+            <h3>Linux e macOS</h3>
+            <pre tabindex="0"><code>sha256sum nome-do-arquivo.zip
+# no macOS: shasum -a 256 nome-do-arquivo.zip</code></pre>
+          </div>
+        </div>
+        <p>Compare o resultado com o código SHA-256 da versão baixada (maiúsculas e minúsculas não importam). Se forem diferentes, não execute o arquivo e baixe-o novamente.</p>
+        <p class="pequeno texto-2">
+          Os códigos exibidos vêm do próprio GitHub (que calcula o SHA-256 de cada arquivo publicado) e, quando disponível, do arquivo <code>.sha256</code> publicado junto com a versão. Quando as duas fontes existem,
+          o portal confere se são iguais e não exibe o código em caso de divergência.
+        </p>
+      </section>
+
+      <section class="cartao" aria-labelledby="t-estabilidade">
+        <h2 id="t-estabilidade">Versões estáveis e experimentais</h2>
+        <ul>
+          <li><strong>Estável:</strong> versão recomendada para uso no dia a dia.</li>
+          <li><strong>Experimental:</strong> versão de testes (pré-lançamento), que pode conter erros. Só é exibida quando é mais nova que a estável.</li>
+        </ul>
+        <p class="pequeno texto-2">As contagens de downloads são as registradas pelo GitHub para cada arquivo e não representam a quantidade de usuários únicos.</p>
+      </section>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .bloco-projeto {
+    margin-block: 2rem 3rem;
+  }
+  .integridade,
+  .integridade + .cartao {
+    margin-top: 2rem;
+  }
+  pre {
+    background: var(--codigo-bg);
+    border: 1px solid var(--borda);
+    border-radius: var(--raio-p);
+    padding: 0.9rem 1rem;
+    overflow-x: auto;
+  }
+</style>

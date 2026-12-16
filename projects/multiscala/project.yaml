@@ -1,0 +1,153 @@
+# Cadastro do projeto MultiScala no portal CyanCode.
+# Modelo documentado: docs/CADASTRO_DE_PROJETOS.md
+# Todas as informações abaixo foram extraídas do repositório oficial (README.md, CHANGELOG.md e releases).
+
+id: multiscala
+nome: MultiScala
+slug: multiscala
+resumo: Gerador de escalas de folga para Windows, com validação independente e exportação em PDF. Funciona 100% local, sem internet.
+descricao: >-
+  O MultiScala monta a escala de folgas do mês por setor, confere cada escala com um
+  validador independente antes de publicar e exporta o calendário em PDF. Todo o
+  processamento acontece no computador do usuário, sem depender de internet.
+finalidade: >-
+  Automatizar a montagem das escalas de folga mensais, respeitando as regras e as
+  políticas configuradas pela empresa, e impedir que uma escala com violação de regra
+  obrigatória seja publicada.
+publicoAlvo: >-
+  Empresas e responsáveis pela organização de escalas de folga de equipes divididas em
+  setores, turnos e grupos.
+categoria: Gestão de escalas
+status: estavel
+
+repositorio:
+  dono: SrLuther
+  nome: MultiScala
+  publico: true
+
+licenca:
+  nome: MIT
+  url: https://github.com/SrLuther/MultiScala/blob/master/LICENSE
+
+visivel: true
+destaque: true
+
+cores:
+  primaria: "#2F80ED"
+  fundoLogo: "#02050C"
+
+midia:
+  logo: logo.png
+  logoAlt: Logotipo do MultiScala — letras M e S em branco e azul sobre fundo escuro
+  capturas:
+    - arquivo: capturas/painel-de-pendencias.png
+      legenda: Painel de pendências — o que precisa de atenção antes de gerar a escala do mês.
+    - arquivo: capturas/politicas-da-empresa.png
+      legenda: Políticas da empresa, com a área "Como funciona" e exemplos práticos.
+    - arquivo: capturas/setores-e-colaboradores.png
+      legenda: Cadastro de setores, colaboradores e ausências.
+    - arquivo: capturas/turnos-e-grupos.png
+      legenda: Turnos, grupos operacionais e equipes dominicais.
+    - arquivo: capturas/gerar-escala.png
+      legenda: Tela de geração da escala, com a grade do mês e a legenda de cores.
+  observacaoCapturas: >-
+    Capturas geradas a partir da versão 1.0.2 publicada, com os dados fictícios de demonstração
+    do próprio programa (opção --demo).
+
+funcionalidades:
+  - titulo: Escala 5×2 em dias inteiros
+    descricao: Cada pessoa tem duas folgas por semana, uma delas a folga retroativa do domingo trabalhado.
+  - titulo: Domingos por equipes
+    descricao: As equipes de domingo se revezam; o rodízio continua de um mês para o outro e os domingos fechados não contam.
+  - titulo: Turnos e grupos
+    descricao: Cobertura mínima por turno e grupos que alternam de turno a cada mês.
+  - titulo: Feriados e dias especiais
+    descricao: Feriados nacionais já cadastrados; inclusão de feriados estaduais e municipais, dias sem expediente e de expediente reduzido.
+  - titulo: Ausências e regras entre pessoas
+    descricao: Férias, licenças e afastamentos, além de regras como duas pessoas que não podem folgar no mesmo dia.
+  - titulo: Políticas da empresa
+    descricao: Limite de dias seguidos de trabalho, limite de domingos seguidos, feriado como descanso extra e equilíbrio de folgas entre turnos.
+  - titulo: Ajustes pontuais e simulação
+    descricao: Um clique numa célula faz o motor recalcular apenas o necessário; também é possível simular cenários sem mexer no rascunho.
+  - titulo: Ajuste inicial
+    descricao: Antes da primeira escala, informe dia a dia como terminou o mês anterior, para que a continuidade (dias seguidos trabalhados e equipe do último domingo) fique correta.
+  - titulo: Validação independente
+    descricao: Uma escala com violação de regra obrigatória nunca é publicada; quando não existe solução, o programa explica qual regra impede a escala.
+  - titulo: Grade visual e PDF
+    descricao: Um calendário por setor com legenda em cores e PDF com mês, ano, setor e as logos do MultiScala e da empresa.
+
+diferenciais:
+  - Funciona 100% local, inclusive em computadores sem acesso à internet.
+  - Pacote portátil sem instalador, com .NET, SQLite, OR-Tools e as DLLs do Visual C++ incluídos.
+  - Validador independente do motor confere toda escala antes da publicação.
+  - Explica qual regra impede a escala quando não existe solução.
+
+aviso: >-
+  O MultiScala garante o cumprimento das regras configuradas. Ele não conhece a legislação,
+  as CCT/ACT nem as normas municipais, e não certifica conformidade trabalhista. Cabe à
+  empresa configurar as políticas conforme as normas aplicáveis.
+
+distribuicao:
+  # Padrões (glob) do arquivo destinado ao usuário. O primeiro que casar é o download principal.
+  arquivoPrincipal:
+    - "MultiScala-Planner-*-win-x64.zip"
+  # Arquivos de verificação publicados junto ao principal.
+  arquivoChecksum:
+    - "*.sha256"
+  sistema: Windows 10 ou 11 (64 bits)
+  formato: Pacote portátil (ZIP), sem instalador
+  requisitos:
+    - Windows 10 ou 11 de 64 bits.
+    - Não requer internet, .NET nem Visual C++ instalados — tudo vem dentro do executável.
+  instalacao:
+    - Baixe o arquivo ZIP e extraia em qualquer pasta.
+    - Execute MultiScala.Planner.exe.
+    - "O banco de dados fica em %LOCALAPPDATA%\\MultiScala\\v2\\, fora da pasta do programa."
+  atualizacao:
+    - Baixe o ZIP da nova versão e substitua o executável.
+    - Os dados continuam em %LOCALAPPDATA%\MultiScala\v2\.
+    - "Na 1.1.0 o banco passa para o esquema 2: é atualizado sozinho ao abrir, com cópia de segurança verificada antes na pasta backups. Depois de atualizado, ele não abre mais na 1.0.x."
+  observacoes:
+    - O executável não tem assinatura digital; o Windows pode exibir o aviso do SmartScreen.
+
+documentacao:
+  - slug: guia-de-instalacao
+    titulo: Guia de instalação e atualização
+    fonte: local:docs/guia-de-instalacao.md
+  - slug: perguntas-frequentes
+    titulo: Perguntas frequentes
+    fonte: local:docs/perguntas-frequentes.md
+  - slug: leia-me
+    titulo: Leia-me do repositório
+    fonte: repo:README.md
+  - slug: regras-formais
+    titulo: Regras formais do motor de escalas
+    fonte: repo:docs/motor/REGRAS_FORMAIS.md
+
+changelog: repo:CHANGELOG.md
+
+# Roadmap público: somente itens selecionados pelo administrador.
+# Estados: planejado | em-analise | em-desenvolvimento | em-testes | concluido
+# Origem: interna | comunidade. Nenhuma data de entrega é publicada sem autorização.
+roadmap:
+  - titulo: Importar escalas já existentes de planilha
+    status: planejado
+    origem: interna
+  - titulo: Integrar o novo motor ao aplicativo completo (login, backup pela interface e atualização)
+    status: planejado
+    origem: interna
+  - titulo: Testar o pacote numa máquina Windows limpa e sem internet
+    status: planejado
+    origem: interna
+  - titulo: Ajuste inicial dos últimos dias do mês anterior, antes da primeira escala
+    status: concluido
+    origem: interna
+    versao: 1.1.0
+  - titulo: Áreas "Como funciona" com exemplos práticos em Políticas e em Turnos e grupos
+    status: concluido
+    origem: interna
+    versao: 1.0.2
+
+feedback:
+  # Texto da opção correspondente a este projeto no campo "Projeto relacionado" do formulário.
+  opcaoFormulario: MultiScala

@@ -1,0 +1,83 @@
+{
+  "versaoEsquema": 1,
+  "sincronizadoEm": "2026-12-16T11:47:04.741Z",
+  "repositorio": {
+    "nomeCompleto": "SrLuther/MultiScala",
+    "url": "https://github.com/SrLuther/MultiScala",
+    "descricao": null,
+    "licenca": "MIT",
+    "linguagem": "C#",
+    "estrelas": 0,
+    "forks": 0,
+    "issuesAbertas": 0,
+    "branchPadrao": "master",
+    "atualizadoEm": "2026-12-16T11:32:33.000Z",
+    "topicos": []
+  },
+  "releases": [
+    {
+      "tag": "v1.1.0",
+      "nome": "MultiScala 1.1.0",
+      "tipo": "estavel",
+      "publicadoEm": "2026-12-16T11:32:08.000Z",
+      "url": "https://github.com/SrLuther/MultiScala/releases/tag/v1.1.0",
+      "notas": "MultiScala Planner 1.1.0 para Windows x64. É um pacote portátil e funciona sem internet: o executável já traz .NET, SQLite, OR-Tools e as DLLs do Visual C++.\n\n**Como usar:** baixe o `MultiScala-Planner-1.1.0-win-x64.zip`, extraia e execute `MultiScala.Planner.exe`.\n\n### Novidade: ajuste inicial\nAntes da primeira escala, informe dia a dia como terminou o mês anterior. Para janeiro/2027, por exemplo, são os dias de 20/12 a 31/12.\n- Cada dia pode ser Trabalho, Folga, Retroativa, Férias, Licença, Afastamento ou Ausência especial.\n- Os dias que aparecem na primeira semana da nova escala ficam exatamente como informados. A semana anterior informa quantos dias seguidos cada pessoa já trabalhou e qual equipe fez o último domingo.\n- Ao gerar a primeira escala, o programa oferece o ajuste. O Painel também mostra essa pendência.\n\n### Atenção\n- O banco de dados passa para o esquema 2. Ele é atualizado sozinho ao abrir, com cópia de segurança verificada antes, na pasta `backups`.\n- Depois de atualizado, o banco não abre mais na 1.0.x.\n\n### Testes\n- Motor 30/30, validador 96/96, dados 24/24, integração 3/3.\n- Autoteste do executável aprovado.\n\nDetalhes completos no [CHANGELOG](https://github.com/SrLuther/MultiScala/blob/reconstrucao-motor/CHANGELOG.md).\n\nSHA-256 do ZIP: `DF58CA33349196C4792AEB8C23557B656FE5CD5008AA8E99402A8DFC97F46733`\n\nO MultiScala garante o cumprimento das regras configuradas; ele não certifica conformidade trabalhista.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+      "arquivos": [
+        {
+          "nome": "MultiScala-Planner-1.1.0-win-x64.zip",
+          "tamanho": 70945001,
+          "downloads": 0,
+          "url": "https://github.com/SrLuther/MultiScala/releases/download/v1.1.0/MultiScala-Planner-1.1.0-win-x64.zip",
+          "sha256": "df58ca33349196c4792aeb8c23557b656fe5cd5008aa8e99402a8dfc97f46733",
+          "papel": "principal"
+        },
+        {
+          "nome": "MultiScala-Planner-1.1.0-win-x64.zip.sha256",
+          "tamanho": 104,
+          "downloads": 0,
+          "url": "https://github.com/SrLuther/MultiScala/releases/download/v1.1.0/MultiScala-Planner-1.1.0-win-x64.zip.sha256",
+          "sha256": "b8aefa554cb4ea0b25cd1804495f489ee636546e1e56c9ad919c0e2f3436f857",
+          "papel": "checksum"
+        }
+      ],
+      "sha256Principal": "df58ca33349196c4792aeb8c23557b656fe5cd5008aa8e99402a8dfc97f46733",
+      "sha256Origem": "ambos",
+      "checksumDivergente": false
+    },
+    {
+      "tag": "v1.0.2",
+      "nome": "MultiScala 1.0.2",
+      "tipo": "estavel",
+      "publicadoEm": "2026-12-16T04:59:13.000Z",
+      "url": "https://github.com/SrLuther/MultiScala/releases/tag/v1.0.2",
+      "notas": "MultiScala Planner 1.0.2 para Windows x64. É um pacote portátil e funciona sem internet: o executável já traz .NET, SQLite, OR-Tools e as DLLs do Visual C++.\n\n**Como usar:** baixe o `MultiScala-Planner-1.0.2-win-x64.zip`, extraia e execute `MultiScala.Planner.exe`. O banco de dados fica em `%LOCALAPPDATA%\\MultiScala\\v2\\`, fora da pasta do programa.\n\n### Novidades da 1.0.2\n- Áreas \"Como funciona\" ao lado das **Políticas** e de cada seção de **Turnos e grupos**, com explicações detalhadas e exemplos práticos.\n- Dicas ao passar o mouse sobre cada campo de Políticas.\n- Crédito \"Desenvolvido por Luciano Santos Costa\" na barra de status.\n\n### Desde a 1.0.0\n- Novo motor de escalas (CP-SAT) com validador independente.\n- Grade e PDF por setor, com as logos do MultiScala e da empresa.\n- Política de dias seguidos com valor preferido e limite rígido.\n- 1.0.1: a janela de feriados não corta mais os campos.\n\nDetalhes completos no [CHANGELOG](https://github.com/SrLuther/MultiScala/blob/reconstrucao-motor/CHANGELOG.md).\n\nSHA-256 do ZIP: `BADD8B5F235E3FAC8A027036084F8A8394C1406C3E499E4D662C146BFB1D4416`\n\nO MultiScala garante o cumprimento das regras configuradas; ele não certifica conformidade trabalhista.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)",
+      "arquivos": [
+        {
+          "nome": "MultiScala-Planner-1.0.2-win-x64.zip",
+          "tamanho": 70935038,
+          "downloads": 2,
+          "url": "https://github.com/SrLuther/MultiScala/releases/download/v1.0.2/MultiScala-Planner-1.0.2-win-x64.zip",
+          "sha256": "badd8b5f235e3fac8a027036084f8a8394c1406c3e499e4d662c146bfb1d4416",
+          "papel": "principal"
+        },
+        {
+          "nome": "MultiScala-Planner-1.0.2-win-x64.zip.sha256",
+          "tamanho": 104,
+          "downloads": 1,
+          "url": "https://github.com/SrLuther/MultiScala/releases/download/v1.0.2/MultiScala-Planner-1.0.2-win-x64.zip.sha256",
+          "sha256": "b8450a1704f8187c3b6c46639d9efd7476258b562074f67ace4dfa54362b11ad",
+          "papel": "checksum"
+        }
+      ],
+      "sha256Principal": "badd8b5f235e3fac8a027036084f8a8394c1406c3e499e4d662c146bfb1d4416",
+      "sha256Origem": "ambos",
+      "checksumDivergente": false
+    }
+  ],
+  "refDocumentos": "v1.1.0",
+  "documentos": [
+    "README.md",
+    "docs/motor/REGRAS_FORMAIS.md",
+    "CHANGELOG.md"
+  ]
+}

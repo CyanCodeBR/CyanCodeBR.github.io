@@ -1,0 +1,30 @@
+# Configuração central do portal CyanCode.
+# Validada automaticamente no build (src/lib/schema.ts). Um erro aqui interrompe o build
+# com uma mensagem indicando o campo problemático.
+
+nome: CyanCode
+slogan: Transformando ideias em código.
+descricao: >-
+  A CyanCode é um espaço dedicado ao desenvolvimento, à evolução e à distribuição de
+  soluções tecnológicas, aproximando software, inovação e comunidade.
+
+# Perfil público do desenvolvedor no GitHub (usado nos links e na sincronização).
+github:
+  usuario: SrLuther
+
+# Nome exibido no rodapé e na página Sobre. Mesmo crédito usado nos próprios softwares.
+desenvolvedor:
+  nome: Luciano Santos Costa
+
+# Central de Sugestões e Feedback (Google Forms).
+# Enquanto `url` estiver vazio, o portal mostra o botão como "em configuração"
+# e NÃO apresenta nenhum formulário como funcional.
+# Como preencher: docs/GOOGLE_FORMS.md
+feedback:
+  # Endereço público do formulário, terminando em /viewform
+  # Ex.: https://docs.google.com/forms/d/e/<ID_DO_FORMULARIO>/viewform
+  url: ""
+  # Identificadores dos campos para links pré-preenchidos (ex.: entry.123456789).
+  campos:
+    projeto: ""
+    versao: ""

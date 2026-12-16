@@ -1,0 +1,83 @@
+# MODELO DE CADASTRO DE PROJETO — copie esta pasta para projects/<slug>/ e preencha.
+# Pastas iniciadas por "_" são ignoradas pelo portal. Guia completo: docs/CADASTRO_DE_PROJETOS.md
+# Campos marcados (obrigatório) precisam existir; os demais podem ser removidos.
+
+id: meu-projeto                 # (obrigatório) igual ao slug e ao nome da pasta
+nome: Meu Projeto               # (obrigatório)
+slug: meu-projeto               # (obrigatório) letras minúsculas, números e hífens; vira a URL /projetos/meu-projeto/
+resumo: Uma frase curta para o cartão do catálogo (até 200 caracteres).   # (obrigatório)
+descricao: >-                   # (obrigatório) descrição completa
+  Texto da apresentação do projeto.
+finalidade: Para que o software serve.
+publicoAlvo: Quem deve usar o software.
+categoria: Utilitários          # (obrigatório) texto livre; vira filtro no catálogo
+status: em-desenvolvimento      # (obrigatório) em-desenvolvimento | experimental | estavel | em-manutencao | descontinuado
+
+repositorio:                    # necessário para versões, downloads, changelog e documentos "repo:"
+  dono: SrLuther
+  nome: MeuProjeto
+  publico: true                 # false = nada do repositório é consultado ou publicado
+  refDocumentacao: ultima-estavel   # ultima-estavel (padrão) | branch-padrao | nome de branch/tag
+
+licenca:
+  nome: MIT
+  url: https://github.com/SrLuther/MeuProjeto/blob/main/LICENSE
+
+visivel: true                   # false = oculto do catálogo e sem páginas
+destaque: false                 # true = aparece em "Projetos em destaque" na página inicial
+
+cores:
+  primaria: "#00BCD4"           # cor de destaque da página do projeto
+  fundoLogo: "#0B1120"          # fundo atrás do logotipo (útil para logos sem transparência)
+
+midia:                          # arquivos em projects/<slug>/media/
+  logo: logo.png
+  logoAlt: Logotipo do Meu Projeto
+  capturas:
+    - arquivo: capturas/tela-principal.png
+      legenda: Tela principal.
+  observacaoCapturas: Opcional — de onde vieram as capturas.
+
+funcionalidades:
+  - titulo: Funcionalidade
+    descricao: Descreva apenas o que já está implementado.
+
+diferenciais:
+  - Um diferencial real.
+
+aviso: Texto opcional de aviso importante exibido na apresentação.
+
+distribuicao:                   # remova se o projeto não distribui arquivos
+  arquivoPrincipal:             # padrões (glob) em ordem de prioridade; o 1º que casar é o download principal
+    - "MeuProjeto-*-win-x64.zip"
+  arquivoChecksum:
+    - "*.sha256"
+  sistema: Windows 10 ou 11 (64 bits)
+  formato: Pacote portátil (ZIP)
+  requisitos:
+    - Requisito mínimo.
+  instalacao:
+    - Passo de instalação.
+  atualizacao:
+    - Passo de atualização.
+  observacoes:
+    - Observação.
+
+documentacao:                   # repo:<caminho no repositório> ou local:<caminho em projects/<slug>/>
+  - slug: guia
+    titulo: Guia de uso
+    fonte: repo:docs/GUIA.md
+  - slug: perguntas-frequentes
+    titulo: Perguntas frequentes
+    fonte: local:docs/perguntas-frequentes.md
+
+changelog: repo:CHANGELOG.md
+
+roadmap:                        # somente itens escolhidos pelo administrador; sem datas
+  - titulo: Item planejado
+    status: planejado           # planejado | em-analise | em-desenvolvimento | em-testes | concluido
+    origem: interna             # interna | comunidade
+    # versao: 1.2.0             # opcional, para itens concluídos
+
+feedback:
+  opcaoFormulario: Meu Projeto  # texto EXATO da opção no campo "Projeto relacionado" do formulário

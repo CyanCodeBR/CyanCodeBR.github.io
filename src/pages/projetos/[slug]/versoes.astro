@@ -1,0 +1,144 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { projetosVisiveis, type Projeto } from '../../../lib/catalog.ts';
+import { renderizarNotas } from '../../../lib/docs.ts';
+import { formatarBytes, formatarData, formatarNumero, versaoDaTag } from '../../../lib/format.ts';
+import { rotas } from '../../../lib/url.ts';
+
+export function getStaticPaths() {
+  return projetosVisiveis()
+    .filter((p) => p.config.repositorio)
+    .map((projeto) => ({ params: { slug: projeto.config.slug }, props: { projeto } }));
+}
+interface Props {
+  projeto: Projeto;
+}
+const { projeto } = Astro.props;
+const { config, releases, estavel } = projeto;
+const papelRotulo = { principal: 'Arquivo principal', checksum: 'Verificação', outro: 'Outro arquivo' } as const;
+---
+
+<Base titulo={`Versões do ${config.nome}`} descricao={`Todas as versões publicadas do ${config.nome}, com notas de lançamento, arquivos e códigos SHA-256.`}>
+  <section class="secao">
+    <div class="container">
+      <nav class="pequeno texto-2" aria-label="Trilha de navegação">
+        <a href={rotas.projetos()}>Projetos</a> / <a href={rotas.projeto(config.slug)}>{config.nome}</a> / <span aria-current="page">Versões</span>
+      </nav>
+      <h1>Versões do {config.nome}</h1>
+      <p class="subtitulo">Versões estáveis e experimentais publicadas no GitHub Releases. Rascunhos nunca são exibidos.</p>
+      {
+        releases.length === 0 && (
+          <p class="alerta alerta-info">Nenhuma versão publicada ou ainda não sincronizada.</p>
+        )
+      }
+      <ol class="versoes">
+        {
+          releases.map((r) => {
+            const notas = renderizarNotas(projeto, r.notas);
+            return (
+              <li id={r.tag} class="cartao">
+                <header class="versao-topo">
+                  <h2>
+                    {r.nome}
+                    {r.nome !== r.tag && <span class="texto-2 pequeno"> ({r.tag})</span>}
+                  </h2>
+                  <span class:list={['selo', r.tipo === 'estavel' ? 'selo-estavel' : 'selo-experimental']}>{r.tipo === 'estavel' ? 'Estável' : 'Experimental'}</span>
+                  {r === estavel && <span class="selo selo-categoria">Mais recente</span>}
+                </header>
+                <p class="pequeno texto-2">
+                  Publicada em <time datetime={r.publicadoEm}>{formatarData(r.publicadoEm)}</time> ·{' '}
+                  <a href={r.url} rel="noopener noreferrer">
+                    ver no GitHub
+                  </a>
+                </p>
+                {r.checksumDivergente && <p class="alerta alerta-erro">O SHA-256 informado pelo GitHub difere do arquivo de verificação publicado. Não utilize este arquivo.</p>}
+                {r.arquivos.length > 0 && (
+                  <div class="tabela-rolavel" tabindex="0">
+                    <table>
+                      <caption class="visualmente-oculto">Arquivos da versão {versaoDaTag(r.tag)}</caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">Arquivo</th>
+                          <th scope="col">Tipo</th>
+                          <th scope="col">Tamanho</th>
+                          <th scope="col">Downloads</th>
+                          <th scope="col">SHA-256</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {r.arquivos.map((a) => (
+                          <tr>
+                            <td>
+                              <a href={a.url} download>
+                                {a.nome}
+                              </a>
+                            </td>
+                            <td>{papelRotulo[a.papel]}</td>
+                            <td>{formatarBytes(a.tamanho)}</td>
+                            <td>{formatarNumero(a.downloads)}</td>
+                            <td>{a.sha256 ? <code class="hash">{a.sha256}</code> : <span class="texto-2">—</span>}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+                {notas.html.trim() && (
+                  <details class="notas">
+                    <summary>Notas de lançamento</summary>
+                    <div class="prosa" set:html={notas.html} />
+                  </details>
+                )}
+              </li>
+            );
+          })
+        }
+      </ol>
+      <p class="pequeno texto-2">
+        Contagens de downloads informadas pelo GitHub; não representam usuários únicos. <a href={`${rotas.downloads()}#verificar-integridade`}>Como verificar a integridade de um arquivo</a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .versoes {
+    list-style: none;
+    margin: 2rem 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  .versao-topo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+  .versao-topo h2 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.92rem;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 0.5rem 0.6rem;
+    border-bottom: 1px solid var(--borda);
+    vertical-align: top;
+  }
+  td:first-child a {
+    overflow-wrap: anywhere;
+  }
+  .notas {
+    margin-top: 1rem;
+  }
+  .notas summary {
+    cursor: pointer;
+    font-weight: 500;
+  }
+</style>

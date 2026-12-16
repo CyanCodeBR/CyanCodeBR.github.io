@@ -1,0 +1,70 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { projetosVisiveis, type Projeto } from '../../../../lib/catalog.ts';
+import { documentosDoProjeto } from '../../../../lib/docs.ts';
+import { rotas } from '../../../../lib/url.ts';
+
+export function getStaticPaths() {
+  return projetosVisiveis().map((projeto) => ({ params: { slug: projeto.config.slug }, props: { projeto } }));
+}
+interface Props {
+  projeto: Projeto;
+}
+const { projeto } = Astro.props;
+const { config } = projeto;
+const docs = documentosDoProjeto(projeto);
+---
+
+<Base titulo={`Documentação do ${config.nome}`} descricao={`Manuais, perguntas frequentes e guias do ${config.nome}.`}>
+  <section class="secao">
+    <div class="container">
+      <nav class="pequeno texto-2" aria-label="Trilha de navegação">
+        <a href={rotas.projetos()}>Projetos</a> / <a href={rotas.projeto(config.slug)}>{config.nome}</a> / <span aria-current="page">Documentação</span>
+      </nav>
+      <h1>Documentação do {config.nome}</h1>
+      {
+        docs.length === 0 ? (
+          <p class="texto-2">Nenhum documento publicado ainda.</p>
+        ) : (
+          <ul class="lista">
+            {docs.map((d) => (
+              <li class="cartao">
+                <h2>
+                  <a href={rotas.doc(config.slug, d.slug)}>{d.titulo}</a>
+                </h2>
+                <p class="pequeno texto-2">{d.conteudo ? d.conteudo.titulos.slice(0, 6).map((t) => t.texto).join(' · ') : 'Documento ainda não sincronizado.'}</p>
+              </li>
+            ))}
+            <li class="cartao">
+              <h2>
+                <a href={rotas.historico(config.slug)}>Changelog e roadmap</a>
+              </h2>
+            </li>
+            <li class="cartao">
+              <h2>
+                <a href={rotas.versoes(config.slug)}>Versões e notas de lançamento</a>
+              </h2>
+            </li>
+          </ul>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lista {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+  }
+  .lista h2 {
+    font-size: 1.2rem;
+    margin: 0;
+  }
+  .lista p {
+    margin: 0.4rem 0 0;
+  }
+</style>

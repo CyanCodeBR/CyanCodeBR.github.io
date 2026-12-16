@@ -1,0 +1,148 @@
+---
+import BotaoFeedback from '../../../../components/BotaoFeedback.astro';
+import Base from '../../../../layouts/Base.astro';
+import { projetosVisiveis, type Projeto } from '../../../../lib/catalog.ts';
+import { documentosDoProjeto, type Documento } from '../../../../lib/docs.ts';
+import { rotas } from '../../../../lib/url.ts';
+
+export function getStaticPaths() {
+  return projetosVisiveis().flatMap((projeto) =>
+    documentosDoProjeto(projeto).map((documento) => ({ params: { slug: projeto.config.slug, doc: documento.slug }, props: { projeto, documento } })),
+  );
+}
+interface Props {
+  projeto: Projeto;
+  documento: Documento;
+}
+const { projeto, documento } = Astro.props;
+const { config } = projeto;
+const outros = documentosDoProjeto(projeto);
+const titulos = documento.conteudo?.titulos ?? [];
+---
+
+<Base titulo={`${documento.titulo} · ${config.nome}`} descricao={`${documento.titulo} do ${config.nome}.`} tipo="article">
+  <div class="container doc-grade secao">
+    <aside class="doc-lateral" aria-label="Documentos do projeto">
+      <p class="pequeno texto-2"><a href={rotas.docs(config.slug)}>Documentação do {config.nome}</a></p>
+      <ul>
+        {
+          outros.map((d) => (
+            <li>
+              <a href={rotas.doc(config.slug, d.slug)} aria-current={d.slug === documento.slug ? 'page' : undefined}>
+                {d.titulo}
+              </a>
+            </li>
+          ))
+        }
+        <li><a href={rotas.historico(config.slug)}>Changelog e roadmap</a></li>
+      </ul>
+    </aside>
+
+    <article class="doc-conteudo">
+      <nav class="pequeno texto-2" aria-label="Trilha de navegação">
+        <a href={rotas.projeto(config.slug)}>{config.nome}</a> / <a href={rotas.docs(config.slug)}>Documentação</a>
+      </nav>
+      <h1>{documento.titulo}</h1>
+      {
+        titulos.length > 2 && (
+          <nav class="indice cartao" aria-labelledby="titulo-indice">
+            <p id="titulo-indice" class="indice-titulo">
+              Nesta página
+            </p>
+            <ul>
+              {titulos.map((t) => (
+                <li class:list={[`nivel-${t.nivel}`]}>
+                  <a href={`#${t.id}`}>{t.texto}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )
+      }
+      {
+        documento.conteudo ? (
+          <div class="prosa" set:html={documento.conteudo.html} />
+        ) : (
+          <p class="alerta alerta-info">Este documento ainda não foi sincronizado com o repositório. Tente novamente mais tarde.</p>
+        )
+      }
+      <footer class="doc-rodape pequeno texto-2">
+        {
+          documento.urlFonte && (
+            <p>
+              Fonte: <a href={documento.urlFonte} rel="noopener noreferrer">{documento.caminho} no GitHub</a>
+            </p>
+          )
+        }
+        <p>Encontrou algo errado ou confuso nesta página?</p>
+        <BotaoFeedback projeto={config.feedback?.opcaoFormulario ?? config.nome} rotulo="Enviar feedback" />
+      </footer>
+    </article>
+  </div>
+</Base>
+
+<style>
+  .doc-grade {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+  @media (max-width: 56rem) {
+    .doc-grade {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .doc-lateral {
+      order: 2;
+    }
+  }
+  .doc-lateral ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.15rem;
+    position: sticky;
+    top: 5rem;
+  }
+  .doc-lateral a {
+    display: block;
+    padding: 0.4rem 0.6rem;
+    border-radius: var(--raio-p);
+    color: var(--texto-2);
+    text-decoration: none;
+  }
+  .doc-lateral a:hover,
+  .doc-lateral a[aria-current='page'] {
+    color: var(--destaque);
+    background: var(--destaque-suave);
+  }
+  .indice {
+    margin-block: 1rem 2rem;
+    padding: 1rem 1.25rem;
+    box-shadow: none;
+    max-width: 50rem;
+  }
+  .indice-titulo {
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .indice ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    columns: 2 16rem;
+  }
+  .indice li {
+    break-inside: avoid;
+    padding-block: 0.15rem;
+  }
+  .indice .nivel-3 {
+    padding-left: 1rem;
+    font-size: 0.92rem;
+  }
+  .doc-rodape {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--borda);
+  }
+</style>

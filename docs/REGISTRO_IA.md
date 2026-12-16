@@ -1,0 +1,19 @@
+# Registro de alterações realizadas por agentes de IA
+
+Cada entrada informa o agente, a data, o escopo e o que foi verificado. Alterações de IA seguem as mesmas regras do projeto: changelog atualizado, testes executados e nada apresentado como concluído sem verificação.
+
+## 16/12/2026 — Claude Code (Claude Opus 5.5) — construção inicial do portal (v0.1.0)
+
+**Escopo no repositório do portal (`CyanCode`, novo, local):** todo o conteúdo inicial — configuração, código-fonte, identidade visual, cadastro do MultiScala, scripts, testes, workflows e documentação. Detalhes em `CYANCODE_RELATORIO_TECNICO.md`.
+
+**Escopo no repositório do MultiScala:** somente no worktree `D:\DOC\MultScala-cyancode`, branch local `feat/integracao-cyancode` (criado a partir de `reconstrucao-motor` em `1dc0b9e`), sem commit e sem push:
+- `src/MultiScala.Planner/CyanCodeLinks.cs` (novo) — links do portal e abertura do navegador.
+- `src/MultiScala.Planner/MainForm.cs` — uma linha: menu "Portal CyanCode" na barra de status.
+- `CHANGELOG.md` — seção "Não lançado".
+Nenhuma regra de negócio, motor, validador, banco ou empacotamento foi alterado. A árvore principal `D:\DOC\MultScala` não foi modificada.
+
+**Ações externas:** apenas leitura (API pública do GitHub, downloads de pacotes npm e do Node.js portátil, conferidos por SHA-256). Nenhum repositório criado, nenhum push, nenhum release, nenhuma configuração alterada no GitHub.
+
+**Arquivos locais fora dos repositórios:** Node.js 24 portátil e capturas temporárias apenas na pasta temporária da sessão. A execução do MultiScala para capturas usou banco temporário com `--demo` (pode ter gravado um arquivo de log em `%LOCALAPPDATA%\MultiScala\`).
+
+**Verificações:** ver seção "Resultados dos testes" do relatório técnico.

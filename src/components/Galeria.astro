@@ -1,0 +1,167 @@
+---
+/**
+ * Galeria de capturas com visualização ampliada (<dialog> nativo: Esc fecha, foco preso no diálogo).
+ * Sem JavaScript, cada miniatura é um link para a imagem em tamanho real.
+ */
+import { getImage, Image } from 'astro:assets';
+import type { Projeto } from '../lib/catalog.ts';
+import { midia } from '../lib/midia.ts';
+
+interface Props {
+  projeto: Projeto;
+}
+const { config } = Astro.props.projeto;
+const itens = await Promise.all(
+  config.midia.capturas.map(async (c) => {
+    const img = midia(config.slug, c.arquivo);
+    if (!img) return null;
+    // Capturas de interface comprimem melhor em PNG que em WebP com perdas; mantém o formato original.
+    const grande = await getImage({ src: img, width: Math.min(img.width, 1600), format: img.format === 'png' ? 'png' : 'webp' });
+    return { img, grande: grande.src, legenda: c.legenda };
+  }),
+).then((l) => l.filter((x) => x !== null));
+---
+
+{
+  itens.length > 0 && (
+    <div class="galeria" data-galeria>
+      <ul class="miniaturas">
+        {itens.map((item, i) => (
+          <li>
+            <figure>
+              <a href={item.grande} data-indice={i} aria-label={`Ampliar imagem: ${item.legenda}`}>
+                <Image src={item.img} alt={item.legenda} width={640} loading="lazy" />
+              </a>
+              <figcaption>{item.legenda}</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+      <dialog class="ampliada" aria-label="Imagem ampliada">
+        <figure>
+          <img alt="" data-imagem />
+          <figcaption data-legenda />
+        </figure>
+        <div class="controles">
+          <button type="button" class="botao botao-secundario" data-anterior>
+            ← Anterior
+          </button>
+          <span class="texto-2 pequeno" data-posicao aria-live="polite" />
+          <button type="button" class="botao botao-secundario" data-proxima>
+            Próxima →
+          </button>
+          <button type="button" class="botao botao-primario" data-fechar>
+            Fechar
+          </button>
+        </div>
+      </dialog>
+      <script type="application/json" data-itens set:html={JSON.stringify(itens.map((i) => ({ src: i.grande, legenda: i.legenda })))} />
+    </div>
+  )
+}
+
+<script>
+  for (const galeria of document.querySelectorAll<HTMLElement>('[data-galeria]')) {
+    const dialogo = galeria.querySelector('dialog');
+    const dados = galeria.querySelector('[data-itens]');
+    if (!dialogo || !dados || typeof dialogo.showModal !== 'function') continue;
+    const itens = JSON.parse(dados.textContent ?? '[]') as { src: string; legenda: string }[];
+    const imagem = dialogo.querySelector<HTMLImageElement>('[data-imagem]');
+    const legenda = dialogo.querySelector<HTMLElement>('[data-legenda]');
+    const posicao = dialogo.querySelector<HTMLElement>('[data-posicao]');
+    let atual = 0;
+    let origem: HTMLElement | null = null;
+
+    const mostrar = (i: number) => {
+      atual = (i + itens.length) % itens.length;
+      const item = itens[atual];
+      if (!item || !imagem || !legenda || !posicao) return;
+      imagem.src = item.src;
+      imagem.alt = item.legenda;
+      legenda.textContent = item.legenda;
+      posicao.textContent = `${atual + 1} de ${itens.length}`;
+    };
+
+    galeria.querySelectorAll<HTMLAnchorElement>('a[data-indice]').forEach((link) => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        origem = link;
+        mostrar(Number(link.dataset.indice));
+        dialogo.showModal();
+      });
+    });
+    dialogo.querySelector('[data-anterior]')?.addEventListener('click', () => mostrar(atual - 1));
+    dialogo.querySelector('[data-proxima]')?.addEventListener('click', () => mostrar(atual + 1));
+    dialogo.querySelector('[data-fechar]')?.addEventListener('click', () => dialogo.close());
+    dialogo.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') mostrar(atual - 1);
+      if (e.key === 'ArrowRight') mostrar(atual + 1);
+    });
+    dialogo.addEventListener('click', (e) => {
+      if (e.target === dialogo) dialogo.close();
+    });
+    dialogo.addEventListener('close', () => origem?.focus());
+  }
+</script>
+
+<style>
+  .miniaturas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  }
+  figure {
+    margin: 0;
+  }
+  .miniaturas a {
+    display: block;
+    border-radius: var(--raio-p);
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    cursor: zoom-in;
+  }
+  .miniaturas a:hover {
+    border-color: var(--destaque);
+  }
+  .miniaturas :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  figcaption {
+    font-size: 0.9rem;
+    color: var(--texto-2);
+    margin-top: 0.5rem;
+  }
+  .ampliada {
+    width: min(96vw, 1600px);
+    max-height: 94vh;
+    padding: 1rem;
+    border: 1px solid var(--borda);
+    border-radius: var(--raio);
+    background: var(--superficie);
+    color: var(--texto);
+  }
+  .ampliada::backdrop {
+    background: rgb(2 6 23 / 0.85);
+  }
+  .ampliada img {
+    display: block;
+    width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+  }
+  .controles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+  }
+  .controles [data-fechar] {
+    margin-left: auto;
+  }
+</style>

@@ -1,0 +1,209 @@
+---
+import { catalogo } from '../lib/catalog.ts';
+import { rotas } from '../lib/url.ts';
+import Logo from './Logo.astro';
+
+const { site } = catalogo();
+const atual = Astro.url.pathname;
+const itens = [
+  { rotulo: 'Início', href: rotas.inicio(), exato: true },
+  { rotulo: 'Projetos', href: rotas.projetos() },
+  { rotulo: 'Downloads', href: rotas.downloads() },
+  { rotulo: 'Documentação', href: rotas.documentacao() },
+  { rotulo: 'Novidades', href: rotas.novidades() },
+  { rotulo: 'Sugestões', href: rotas.feedback() },
+  { rotulo: 'Sobre', href: rotas.sobre() },
+];
+const ativo = (href: string, exato?: boolean) => (exato ? atual === href : atual.startsWith(href));
+---
+
+<header class="cabecalho" data-cabecalho>
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+  <div class="container barra">
+    <a class="marca" href={rotas.inicio()} aria-label={`${site.nome} — página inicial`}>
+      <Logo tamanho={34} class="animado" />
+      <span class="marca-nome" aria-hidden="true"><span class="marca-cyan">Cyan</span>Code</span>
+    </a>
+
+    <div class="acoes">
+      <button class="icone-botao" type="button" data-alternar-tema aria-label="Alternar tema claro/escuro" title="Alternar tema">
+        <svg class="icone-sol" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+        <svg class="icone-lua" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"></path></svg>
+      </button>
+      <button class="icone-botao botao-menu" type="button" data-alternar-menu aria-expanded="false" aria-controls="navegacao-principal" aria-label="Abrir menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg>
+      </button>
+    </div>
+
+    <nav id="navegacao-principal" class="navegacao" aria-label="Navegação principal">
+      <ul>
+        {
+          itens.map((i) => (
+            <li>
+              <a href={i.href} aria-current={ativo(i.href, i.exato) ? 'page' : undefined}>
+                {i.rotulo}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const cabecalho = document.querySelector<HTMLElement>('[data-cabecalho]');
+  const botaoMenu = document.querySelector<HTMLButtonElement>('[data-alternar-menu]');
+  const botaoTema = document.querySelector<HTMLButtonElement>('[data-alternar-tema]');
+
+  if (cabecalho && botaoMenu) {
+    cabecalho.dataset.js = 'sim';
+    const definir = (aberto: boolean) => {
+      botaoMenu.setAttribute('aria-expanded', String(aberto));
+      botaoMenu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+      cabecalho.dataset.menu = aberto ? 'aberto' : 'fechado';
+    };
+    definir(false);
+    botaoMenu.addEventListener('click', () => definir(botaoMenu.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && cabecalho.dataset.menu === 'aberto') {
+        definir(false);
+        botaoMenu.focus();
+      }
+    });
+  }
+
+  botaoTema?.addEventListener('click', () => {
+    const raiz = document.documentElement;
+    const escuroAgora = raiz.dataset.tema ? raiz.dataset.tema === 'escuro' : matchMedia('(prefers-color-scheme: dark)').matches;
+    const novo = escuroAgora ? 'claro' : 'escuro';
+    raiz.dataset.tema = novo;
+    try {
+      localStorage.setItem('cyancode-tema', novo);
+    } catch {
+      /* armazenamento indisponível: a escolha vale só para esta página */
+    }
+  });
+</script>
+
+<style>
+  .cabecalho {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: saturate(1.4) blur(10px);
+    border-bottom: 1px solid var(--borda);
+  }
+  .barra {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    min-height: 4rem;
+  }
+  .marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-decoration: none;
+    color: var(--texto);
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: -0.01em;
+    margin-right: auto;
+  }
+  .marca:hover {
+    color: var(--texto);
+  }
+  .marca-cyan {
+    color: var(--destaque);
+  }
+  .acoes {
+    display: flex;
+    gap: 0.25rem;
+    order: 2;
+  }
+  .navegacao {
+    order: 1;
+  }
+  .navegacao ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .navegacao a {
+    display: block;
+    padding: 0.5rem 0.7rem;
+    border-radius: var(--raio-p);
+    color: var(--texto-2);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  .navegacao a:hover {
+    color: var(--texto);
+    background: var(--destaque-suave);
+  }
+  .navegacao a[aria-current='page'] {
+    color: var(--destaque);
+    background: var(--destaque-suave);
+  }
+  .icone-botao {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--raio-p);
+    border: 1px solid var(--borda);
+    background: var(--superficie);
+    color: var(--texto);
+    cursor: pointer;
+  }
+  .icone-botao:hover {
+    border-color: var(--destaque);
+    color: var(--destaque);
+  }
+  .icone-lua {
+    display: none;
+  }
+  :global(:root[data-tema='escuro']) .icone-sol {
+    display: none;
+  }
+  :global(:root[data-tema='escuro']) .icone-lua {
+    display: block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-tema])) .icone-sol {
+      display: none;
+    }
+    :global(:root:not([data-tema])) .icone-lua {
+      display: block;
+    }
+  }
+  .botao-menu {
+    display: none;
+  }
+
+  @media (max-width: 62rem) {
+    .navegacao {
+      order: 3;
+      width: 100%;
+    }
+    .cabecalho[data-js='sim'] .botao-menu {
+      display: inline-grid;
+    }
+    .cabecalho[data-menu='fechado'] .navegacao {
+      display: none;
+    }
+    .navegacao ul {
+      flex-direction: column;
+      padding-bottom: 0.75rem;
+    }
+    .navegacao a {
+      padding: 0.75rem;
+    }
+  }
+</style>

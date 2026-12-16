@@ -1,0 +1,96 @@
+---
+import BotaoFeedback from '../../components/BotaoFeedback.astro';
+import Base from '../../layouts/Base.astro';
+import { catalogo, projetosVisiveis } from '../../lib/catalog.ts';
+import { feedbackConfigurado } from '../../lib/feedback.ts';
+import { versaoDaTag } from '../../lib/format.ts';
+import { rotas } from '../../lib/url.ts';
+
+const { site } = catalogo();
+const configurado = feedbackConfigurado(site.feedback);
+const projetos = projetosVisiveis().filter((p) => p.config.feedback);
+const categorias = ['Sugestão de funcionalidade', 'Melhoria', 'Relato de erro', 'Crítica', 'Opinião', 'Outros'];
+---
+
+<Base titulo="Sugestões e feedback" descricao="Central de Sugestões e Feedback da CyanCode: envie ideias, críticas e relatos de erro de forma anônima.">
+  <section class="secao">
+    <div class="container">
+      <h1>Central de Sugestões e Feedback</h1>
+      <p class="subtitulo">Um único canal, anônimo, para todos os projetos CyanCode. Não é preciso cadastro, nome nem e-mail.</p>
+
+      {
+        !configurado && (
+          <div class="alerta alerta-info estado">
+            <p>
+              <strong>Em configuração.</strong> O formulário da Central ainda está sendo preparado e será disponibilizado nesta página. Enquanto isso, nenhum envio é recebido por aqui.
+            </p>
+          </div>
+        )
+      }
+
+      <div class="grade-2">
+        <div class="cartao">
+          <h2>Enviar uma contribuição</h2>
+          {
+            projetos.length > 0 ? (
+              <ul class="lista-projetos">
+                {projetos.map((p) => (
+                  <li>
+                    <span>
+                      <a href={rotas.projeto(p.config.slug)}>{p.config.nome}</a>
+                    </span>
+                    <BotaoFeedback projeto={p.config.feedback?.opcaoFormulario} versao={p.estavel ? versaoDaTag(p.estavel.tag) : undefined} rotulo={`Sobre o ${p.config.nome}`} />
+                  </li>
+                ))}
+              </ul>
+            ) : null
+          }
+          <p class="geral">
+            <BotaoFeedback rotulo="Contribuição geral" />
+          </p>
+        </div>
+        <div class="cartao">
+          <h2>Como funciona</h2>
+          <p>O formulário pede apenas:</p>
+          <ul>
+            <li><strong>Projeto relacionado</strong> (já vem selecionado quando você parte da página de um projeto);</li>
+            <li><strong>Categoria:</strong> {categorias.join(', ').toLowerCase()};</li>
+            <li><strong>Título</strong> e <strong>descrição detalhada</strong>;</li>
+            <li><strong>Versão utilizada</strong> (opcional).</li>
+          </ul>
+          <p>
+            As respostas são lidas pelo desenvolvedor. Elas não são publicadas automaticamente: ideias selecionadas podem entrar no roadmap do projeto, identificadas como sugestões da comunidade.
+          </p>
+          <p class="pequeno texto-2">
+            Não inclua dados pessoais na descrição. Saiba como as contribuições são tratadas na <a href={rotas.privacidade()}>página de privacidade</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .estado {
+    margin-block: 1.5rem;
+  }
+  .lista-projetos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .lista-projetos li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--borda);
+  }
+  .geral {
+    margin-top: 1.25rem;
+  }
+</style>

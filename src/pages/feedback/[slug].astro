@@ -1,0 +1,60 @@
+---
+/**
+ * Endereço estável usado pelos aplicativos no botão "Enviar sugestões":
+ *   /feedback/<slug>/            → formulário com o projeto pré-selecionado
+ *   /feedback/<slug>/?versao=1.2 → também pré-preenche a versão utilizada
+ * O endereço do Google Forms pode mudar sem atualizar os aplicativos: basta alterar site.config.yaml.
+ */
+import Base from '../../layouts/Base.astro';
+import { catalogo, projetosVisiveis, type Projeto } from '../../lib/catalog.ts';
+import { linkFeedback } from '../../lib/feedback.ts';
+import { rotas } from '../../lib/url.ts';
+
+export function getStaticPaths() {
+  return projetosVisiveis().map((projeto) => ({ params: { slug: projeto.config.slug }, props: { projeto } }));
+}
+interface Props {
+  projeto: Projeto;
+}
+const { site } = catalogo();
+const { config } = Astro.props.projeto;
+const destino = linkFeedback(site.feedback, { projeto: config.feedback?.opcaoFormulario ?? config.nome });
+---
+
+<Base titulo={`Feedback sobre o ${config.nome}`} semIndice>
+  {destino && <meta slot="head" http-equiv="refresh" content={`0; url=${destino}`} />}
+  <section class="secao">
+    <div class="container" data-redirecionar={destino ?? undefined} data-campo-versao={site.feedback.campos.versao || undefined}>
+      <h1>Feedback sobre o {config.nome}</h1>
+      {
+        destino ? (
+          <p>
+            Abrindo a Central de Sugestões e Feedback… Se nada acontecer, <a href={destino}>clique aqui para abrir o formulário</a>.
+          </p>
+        ) : (
+          <>
+            <p class="alerta alerta-info">A Central de Sugestões e Feedback ainda está em configuração. Em breve será possível enviar contribuições por aqui.</p>
+            <p>
+              <a href={rotas.projeto(config.slug)}>Voltar para a página do {config.nome}</a>
+            </p>
+          </>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<script>
+  const alvo = document.querySelector<HTMLElement>('[data-redirecionar]');
+  const destino = alvo?.dataset.redirecionar;
+  if (destino) {
+    const url = new URL(destino);
+    const versao = new URLSearchParams(location.search).get('versao');
+    const campo = alvo.dataset.campoVersao;
+    if (campo && versao && /^[0-9A-Za-z.+-]{1,40}$/.test(versao)) {
+      url.searchParams.set('usp', 'pp_url');
+      url.searchParams.set(campo, versao);
+    }
+    location.replace(url.toString());
+  }
+</script>

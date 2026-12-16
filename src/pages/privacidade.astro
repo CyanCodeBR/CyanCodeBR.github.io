@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import { catalogo } from '../lib/catalog.ts';
+import { rotas } from '../lib/url.ts';
+
+const { site } = catalogo();
+---
+
+<Base titulo="Privacidade" descricao="Como o portal CyanCode trata dados: sem cadastro, sem publicidade e sem rastreamento próprio.">
+  <section class="secao">
+    <div class="container prosa">
+      <h1>Privacidade</h1>
+      <p class="subtitulo">Resumo: o portal não pede cadastro, não exibe publicidade e não usa ferramentas próprias de análise ou rastreamento.</p>
+
+      <h2>O que o próprio portal faz</h2>
+      <ul>
+        <li>Não há cadastro, login nem formulários próprios.</li>
+        <li>Não há cookies de publicidade nem ferramentas de análise de audiência (como Google Analytics).</li>
+        <li>As fontes são servidas pelo próprio portal, sem chamadas a serviços de fontes de terceiros.</li>
+        <li>
+          A única informação guardada no seu navegador é a sua escolha de tema (claro ou escuro), no armazenamento local (<code>localStorage</code>), apenas para lembrar a preferência. Ela não é enviada a
+          lugar nenhum.
+        </li>
+      </ul>
+
+      <h2>GitHub Pages (hospedagem)</h2>
+      <p>
+        O portal é hospedado no GitHub Pages, serviço do GitHub. Como qualquer servidor web, o GitHub pode registrar dados técnicos das visitas — por exemplo, endereço IP, data e hora e informações do
+        navegador — para operação e segurança do serviço. Esse tratamento é feito pelo GitHub, de acordo com a
+        <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener noreferrer">Declaração de Privacidade do GitHub</a>, e não pode ser desativado pelo
+        portal.
+      </p>
+
+      <h2>Downloads (GitHub Releases)</h2>
+      <p>
+        Os arquivos são baixados diretamente do GitHub Releases. Ao baixar, sua conexão é feita com os servidores do GitHub, que contam quantas vezes cada arquivo foi baixado (o número exibido no portal)
+        e podem registrar dados técnicos conforme a política do GitHub. O portal não recebe informações sobre quem baixou.
+      </p>
+
+      <h2>Sugestões e feedback (Google Forms)</h2>
+      <p>
+        A <a href={rotas.feedback()}>Central de Sugestões e Feedback</a> usa o Google Forms. O formulário é configurado para não exigir login nem coletar endereço de e-mail. Ainda assim, ao abri-lo você
+        acessa um serviço do Google, que pode tratar dados técnicos conforme a <a href="https://policies.google.com/privacy?hl=pt-BR" rel="noopener noreferrer">Política de Privacidade do Google</a>.
+      </p>
+
+      <h2>Tratamento das contribuições</h2>
+      <ul>
+        <li>As respostas ficam armazenadas no Google Forms e no Google Sheets, acessíveis somente ao desenvolvedor ({site.desenvolvedor.nome}).</li>
+        <li>São usadas exclusivamente para avaliar melhorias, corrigir erros e planejar a evolução dos projetos.</li>
+        <li>Não são vendidas nem compartilhadas, e não são publicadas automaticamente.</li>
+        <li>Ideias selecionadas podem aparecer no roadmap público de forma resumida, sem identificar quem as enviou.</li>
+        <li>Como o envio é anônimo, evite escrever dados pessoais (seus ou de terceiros) no texto.</li>
+      </ul>
+
+      <h2>Links externos</h2>
+      <p>Links para o GitHub e outros sites seguem as políticas de privacidade desses serviços.</p>
+    </div>
+  </section>
+</Base>

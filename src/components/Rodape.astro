@@ -1,0 +1,92 @@
+---
+import { version } from '../../package.json';
+import { catalogo } from '../lib/catalog.ts';
+import { formatarDataHora } from '../lib/format.ts';
+import { rotas } from '../lib/url.ts';
+import Logo from './Logo.astro';
+
+const { site, status } = catalogo();
+const anoAtual = new Date().getFullYear();
+---
+
+<footer class="rodape">
+  <div class="container rodape-grade">
+    <div>
+      <a class="rodape-marca" href={rotas.inicio()}>
+        <Logo tamanho={28} />
+        <span><span class="marca-cyan">Cyan</span>Code</span>
+      </a>
+      <p class="texto-2 pequeno">{site.slogan}</p>
+    </div>
+    <nav aria-label="Links do rodapé">
+      <ul>
+        <li><a href={rotas.projetos()}>Projetos</a></li>
+        <li><a href={rotas.downloads()}>Downloads</a></li>
+        <li><a href={rotas.feedback()}>Sugestões e feedback</a></li>
+        <li><a href={rotas.privacidade()}>Privacidade</a></li>
+        <li><a href={`https://github.com/${site.github.usuario}`} rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container rodape-base texto-2 pequeno">
+    <span>© {anoAtual} {site.desenvolvedor.nome}</span>
+    <span>
+      Portal v{version}
+      {status && <> · Dados do GitHub sincronizados em <time datetime={status.ultimaExecucao}>{formatarDataHora(status.ultimaExecucao)}</time></>}
+    </span>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    border-top: 1px solid var(--borda);
+    background: var(--bg-alt);
+    margin-top: 3rem;
+    padding-top: 2.5rem;
+  }
+  .rodape-grade {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .rodape-marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--texto);
+    text-decoration: none;
+  }
+  .marca-cyan {
+    color: var(--destaque);
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+  }
+  ul a {
+    color: var(--texto-2);
+    text-decoration: none;
+    display: inline-block;
+    padding-block: 0.4rem;
+  }
+  ul a:hover {
+    color: var(--destaque);
+    text-decoration: underline;
+  }
+  .rodape-base {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    border-top: 1px solid var(--borda);
+    margin-top: 1.5rem;
+    padding-block: 1.25rem;
+  }
+</style>

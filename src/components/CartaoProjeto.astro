@@ -1,0 +1,109 @@
+---
+import type { Projeto } from '../lib/catalog.ts';
+import { formatarData, formatarNumero, versaoDaTag } from '../lib/format.ts';
+import { rotas } from '../lib/url.ts';
+import LogoProjeto from './LogoProjeto.astro';
+import SeloStatus from './SeloStatus.astro';
+
+interface Props {
+  projeto: Projeto;
+  nivelTitulo?: 2 | 3;
+}
+const { projeto, nivelTitulo = 3 } = Astro.props;
+const { config, estavel, atualizadoEm, downloads } = projeto;
+const Titulo = `h${nivelTitulo}` as 'h2' | 'h3';
+const textoBusca = [config.nome, config.resumo, config.categoria].join(' ').toLowerCase();
+---
+
+<article class="cartao cartao-projeto" data-projeto data-categoria={config.categoria} data-status={config.status} data-busca={textoBusca}>
+  <LogoProjeto projeto={projeto} largura={480} />
+  <div class="cartao-topo">
+    <span class="selo selo-categoria">{config.categoria}</span>
+    <SeloStatus status={config.status} />
+  </div>
+  <Titulo class="cartao-titulo"><a href={rotas.projeto(config.slug)}>{config.nome}</a></Titulo>
+  <p class="texto-2">{config.resumo}</p>
+  <dl class="dados pequeno">
+    {
+      estavel && (
+        <>
+          <dt>Versão estável</dt>
+          <dd>{versaoDaTag(estavel.tag)}</dd>
+        </>
+      )
+    }
+    {
+      atualizadoEm && (
+        <>
+          <dt>Atualizado em</dt>
+          <dd>
+            <time datetime={atualizadoEm}>{formatarData(atualizadoEm)}</time>
+          </dd>
+        </>
+      )
+    }
+    {
+      downloads !== null && (
+        <>
+          <dt>Downloads</dt>
+          <dd>
+            {formatarNumero(downloads)}
+            <span class="visualmente-oculto"> (contagem do GitHub Releases)</span>
+          </dd>
+        </>
+      )
+    }
+  </dl>
+  <a class="botao botao-secundario" href={rotas.projeto(config.slug)} aria-hidden="true" tabindex="-1">Ver projeto</a>
+</article>
+
+<style>
+  .cartao-projeto {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    position: relative;
+    transition:
+      border-color var(--transicao),
+      transform var(--transicao),
+      box-shadow var(--transicao);
+  }
+  .cartao-projeto:hover,
+  .cartao-projeto:focus-within {
+    border-color: var(--destaque);
+    box-shadow: var(--sombra), var(--brilho);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .cartao-projeto:hover {
+      transform: translateY(-2px);
+    }
+  }
+  .cartao-topo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: space-between;
+  }
+  .cartao-titulo {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+  .cartao-titulo a {
+    color: var(--texto);
+    text-decoration: none;
+  }
+  /* O cartão inteiro é clicável pelo link do título (um único destino para leitores de tela). */
+  .cartao-titulo a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: var(--raio);
+  }
+  .cartao-projeto p {
+    margin: 0;
+  }
+  .cartao-projeto .botao {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+</style>

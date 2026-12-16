@@ -1,0 +1,43 @@
+# MODELO — copie para .github/workflows/notificar-cyancode.yml no repositório do PROJETO
+# (ex.: SrLuther/MultiScala). Avisa o portal CyanCode sempre que um release é publicado,
+# editado ou removido, para que o portal se atualize sem intervenção manual.
+#
+# Pré-requisito (uma vez por repositório de projeto):
+#   Settings → Secrets and variables → Actions → New repository secret
+#   Nome: CYANCODE_DISPATCH_TOKEN
+#   Valor: token "fine-grained" com acesso SOMENTE ao repositório do portal (CyanCode)
+#          e permissão "Contents: Read and write" (exigida pelo GitHub para repository_dispatch).
+# Detalhes: docs/AUTOMACAO.md
+#
+# Sem o segredo, nada quebra: o portal continua se atualizando pela execução agendada (a cada 6 h).
+name: Notificar portal CyanCode
+
+on:
+  release:
+    types: [published, edited, deleted, prereleased, released]
+
+permissions:
+  contents: read
+
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Enviar repository_dispatch ao portal
+        env:
+          TOKEN: ${{ secrets.CYANCODE_DISPATCH_TOKEN }}
+          PORTAL: SrLuther/CyanCode # repositório do portal
+          PROJETO: multiscala # slug do projeto no portal (projects/<slug>/)
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::notice::CYANCODE_DISPATCH_TOKEN não configurado; o portal será atualizado na próxima execução agendada."
+            exit 0
+          fi
+          curl --fail-with-body -sS -X POST \
+            -H "Accept: application/vnd.github+json" \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/$PORTAL/dispatches" \
+            -d "$(jq -n --arg p "$PROJETO" --arg t "$TAG" '{event_type: "release-publicado", client_payload: {projeto: $p, tag: $t}}')"

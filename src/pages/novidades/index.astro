@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import { renderizarNotas } from '../../lib/docs.ts';
+import { formatarData, versaoDaTag } from '../../lib/format.ts';
+import { novidades } from '../../lib/novidades.ts';
+import { rotas, url } from '../../lib/url.ts';
+
+const lista = novidades();
+---
+
+<Base titulo="Novidades" descricao="Lançamentos e atualizações de todos os projetos CyanCode.">
+  <section class="secao">
+    <div class="container">
+      <div class="secao-cabecalho">
+        <h1>Novidades</h1>
+        <a href={url('novidades/feed.xml')}>Assinar via RSS</a>
+      </div>
+      <p class="subtitulo">Lançamentos de todos os projetos, do mais recente para o mais antigo, atualizados automaticamente a partir do GitHub.</p>
+      {lista.length === 0 && <p class="alerta alerta-info">Nenhum lançamento publicado até o momento.</p>}
+      <ol class="feed">
+        {
+          lista.map(({ projeto, release }) => (
+            <li class="cartao">
+              <article>
+                <header>
+                  <h2>
+                    <a href={`${rotas.versoes(projeto.config.slug)}#${release.tag}`}>
+                      {projeto.config.nome} {versaoDaTag(release.tag)}
+                    </a>
+                  </h2>
+                  <span class:list={['selo', release.tipo === 'estavel' ? 'selo-estavel' : 'selo-experimental']}>{release.tipo === 'estavel' ? 'Estável' : 'Experimental'}</span>
+                  <time class="texto-2 pequeno" datetime={release.publicadoEm}>
+                    {formatarData(release.publicadoEm)}
+                  </time>
+                </header>
+                <div class="prosa" set:html={renderizarNotas(projeto, release.notas).html} />
+              </article>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .feed {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+  h2 {
+    margin: 0;
+    font-size: 1.35rem;
+  }
+</style>

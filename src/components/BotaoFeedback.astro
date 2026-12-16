@@ -1,0 +1,44 @@
+---
+/**
+ * Botão "Enviar sugestões". Sem formulário configurado, fica desativado e explica o motivo:
+ * nenhum formulário inexistente é apresentado como funcional.
+ */
+import { catalogo } from '../lib/catalog.ts';
+import { linkFeedback } from '../lib/feedback.ts';
+import { rotas } from '../lib/url.ts';
+
+interface Props {
+  projeto?: string;
+  versao?: string;
+  rotulo?: string;
+}
+const { site } = catalogo();
+const { projeto, versao, rotulo = 'Enviar sugestão ou feedback' } = Astro.props;
+const href = linkFeedback(site.feedback, { projeto, versao });
+---
+
+{
+  href ? (
+    <a class="botao botao-primario" href={href} target="_blank" rel="noopener noreferrer">
+      {rotulo}
+      <span class="visualmente-oculto"> (abre o Google Forms em nova aba)</span>
+    </a>
+  ) : (
+    <span class="feedback-indisponivel">
+      <span class="botao" aria-disabled="true">
+        {rotulo}
+      </span>
+      <span class="pequeno texto-2">
+        A Central de Sugestões está em configuração. <a href={rotas.feedback()}>Saiba mais</a>
+      </span>
+    </span>
+  )
+}
+
+<style>
+  .feedback-indisponivel {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+</style>

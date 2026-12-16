@@ -1,0 +1,78 @@
+---
+import '@fontsource/ubuntu/latin-400.css';
+import '@fontsource/ubuntu/latin-500.css';
+import '@fontsource/ubuntu/latin-700.css';
+import '../styles/global.css';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import { catalogo } from '../lib/catalog.ts';
+import { url } from '../lib/url.ts';
+
+interface Props {
+  /** Título da página (sem o nome do portal). Omita na página inicial. */
+  titulo?: string;
+  descricao?: string;
+  /** Caminho (relativo à raiz do portal) ou URL absoluta da imagem de compartilhamento. */
+  imagem?: string;
+  imagemAlt?: string;
+  tipo?: 'website' | 'article';
+  /** Não indexar em buscadores (ex.: páginas de redirecionamento). */
+  semIndice?: boolean;
+}
+
+const { site } = catalogo();
+const { titulo, descricao = site.descricao, imagem = 'brand/cyancode-og.png', imagemAlt = `${site.nome} — ${site.slogan}`, tipo = 'website', semIndice = false } = Astro.props;
+const tituloCompleto = titulo ? `${titulo} · ${site.nome}` : `${site.nome} — ${site.slogan}`;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const imagemAbs = /^https?:/.test(imagem) ? imagem : new URL(url(imagem), Astro.site).toString();
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonica} />
+    {semIndice && <meta name="robots" content="noindex" />}
+    <meta name="generator" content={Astro.generator} />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)" />
+
+    <link rel="icon" href={url('favicon.ico')} sizes="48x48" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={url('apple-touch-icon.png')} />
+    <link rel="sitemap" href={url('sitemap-index.xml')} />
+    <link rel="alternate" type="application/rss+xml" title={`Novidades · ${site.nome}`} href={url('novidades/feed.xml')} />
+
+    <meta property="og:type" content={tipo} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={imagemAbs} />
+    <meta property="og:image:alt" content={imagemAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script is:inline>
+      // Aplica o tema salvo antes da pintura, evitando o "piscar" de tema errado.
+      try {
+        const t = localStorage.getItem('cyancode-tema');
+        if (t === 'claro' || t === 'escuro') document.documentElement.dataset.tema = t;
+      } catch {
+        /* sem acesso ao armazenamento: segue a preferência do sistema */
+      }
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <Cabecalho />
+    <main id="conteudo" tabindex="-1">
+      <slot />
+    </main>
+    <Rodape />
+  </body>
+</html>

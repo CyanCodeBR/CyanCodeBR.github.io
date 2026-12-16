@@ -1,0 +1,124 @@
+# Sincroniza com o GitHub, gera o portal e publica no GitHub Pages.
+#
+# Disparos:
+#  1. Manual (Actions → Publicar portal → Run workflow).
+#  2. Agendado: a cada 6 horas.
+#  3. Novo release em um projeto: o repositório do projeto envia um repository_dispatch
+#     (modelo em docs/modelos/notificar-cyancode.yml).
+#  4. Push na branch main.
+#
+# Se a sincronização falhar, os últimos dados válidos (data/) são usados e o portal continua no ar.
+name: Publicar portal
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+  repository_dispatch:
+    types: [release-publicado]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publicar-portal
+  cancel-in-progress: false
+
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+
+jobs:
+  sincronizar-e-gerar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write # gravar o cache atualizado em data/
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+
+      - name: Origem do disparo
+        if: github.event_name == 'repository_dispatch'
+        env:
+          PROJETO: ${{ github.event.client_payload.projeto }}
+          TAG: ${{ github.event.client_payload.tag }}
+        run: echo "Release '${TAG:-?}' publicado no projeto '${PROJETO:-?}'." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Sincronizar com o GitHub
+        # Nunca falha o job: em caso de erro, mantém os dados anteriores e registra em data/sync-status.json.
+        run: npm run sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Validar configurações e dados
+        run: npm run validate
+
+      - name: Testes unitários
+        run: npm test
+
+      - name: Salvar dados sincronizados
+        id: dados
+        run: node scripts/dados-mudaram.ts
+
+      - name: Commit dos dados atualizados
+        if: steps.dados.outputs.mudou == 'sim' && github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git commit -m "chore(dados): sincronização automática com o GitHub"
+          git push || echo "::warning::Não foi possível enviar o commit dos dados (provável alteração concorrente). A publicação continua com os dados desta execução."
+
+      - name: Configurar GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Gerar o portal
+        run: npm run build
+        env:
+          SITE_URL: ${{ steps.pages.outputs.origin }}
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - name: Verificar links internos
+        run: npm run check-links
+        env:
+          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  publicar:
+    needs: sincronizar-e-gerar
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    outputs:
+      page_url: ${{ steps.deploy.outputs.page_url }}
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v5
+
+  verificar-publicado:
+    needs: publicar
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Conferir o portal publicado
+        run: node scripts/verificar-publicado.ts "$PAGE_URL"
+        env:
+          PAGE_URL: ${{ needs.publicar.outputs.page_url }}

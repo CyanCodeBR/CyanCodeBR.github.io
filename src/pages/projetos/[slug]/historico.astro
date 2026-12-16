@@ -1,0 +1,53 @@
+---
+import Roadmap from '../../../components/Roadmap.astro';
+import Base from '../../../layouts/Base.astro';
+import { projetosVisiveis, type Projeto } from '../../../lib/catalog.ts';
+import { renderizarFonte } from '../../../lib/docs.ts';
+import { rotas } from '../../../lib/url.ts';
+
+export function getStaticPaths() {
+  return projetosVisiveis().map((projeto) => ({ params: { slug: projeto.config.slug }, props: { projeto } }));
+}
+interface Props {
+  projeto: Projeto;
+}
+const { projeto } = Astro.props;
+const { config } = projeto;
+const changelog = config.changelog ? renderizarFonte(projeto, config.changelog) : null;
+---
+
+<Base titulo={`Histórico do ${config.nome}`} descricao={`Changelog e roadmap do ${config.nome}.`}>
+  <section class="secao">
+    <div class="container">
+      <nav class="pequeno texto-2" aria-label="Trilha de navegação">
+        <a href={rotas.projetos()}>Projetos</a> / <a href={rotas.projeto(config.slug)}>{config.nome}</a> / <span aria-current="page">Histórico</span>
+      </nav>
+      <h1>Histórico do {config.nome}</h1>
+
+      <h2>Roadmap</h2>
+      <Roadmap itens={config.roadmap} />
+
+      <h2 class="titulo-changelog">Changelog</h2>
+      {
+        changelog?.conteudo ? (
+          <>
+            {changelog.urlFonte && (
+              <p class="pequeno texto-2">
+                Fonte: <a href={changelog.urlFonte} rel="noopener noreferrer">{changelog.caminho} no GitHub</a>
+              </p>
+            )}
+            <div class="prosa" set:html={changelog.conteudo.html} />
+          </>
+        ) : (
+          <p class="texto-2">Changelog ainda não disponível.</p>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .titulo-changelog {
+    margin-top: 3rem;
+  }
+</style>

@@ -1,0 +1,286 @@
+---
+import BotaoFeedback from '../components/BotaoFeedback.astro';
+import CartaoProjeto from '../components/CartaoProjeto.astro';
+import Logo from '../components/Logo.astro';
+import Base from '../layouts/Base.astro';
+import { catalogo, projetosVisiveis } from '../lib/catalog.ts';
+import { formatarData, formatarNumero, versaoDaTag } from '../lib/format.ts';
+import { novidades } from '../lib/novidades.ts';
+import { arquivoPrincipal } from '../lib/releases.ts';
+import { rotas } from '../lib/url.ts';
+
+const { site } = catalogo();
+const projetos = projetosVisiveis();
+const destaques = projetos.filter((p) => p.config.destaque);
+const ultimas = novidades(5);
+const comDownload = projetos.filter((p) => arquivoPrincipal(p.estavel));
+const totalVersoes = projetos.reduce((s, p) => s + p.releases.length, 0);
+const downloadsConhecidos = projetos.filter((p) => p.downloads !== null);
+const totalDownloads = downloadsConhecidos.reduce((s, p) => s + (p.downloads ?? 0), 0);
+const ultimaAtualizacao = projetos.map((p) => p.atualizadoEm).filter((d): d is string => !!d).sort().at(-1);
+---
+
+<Base>
+  <section class="hero">
+    <div class="container hero-conteudo surgir">
+      <Logo tamanho={96} class="animado" />
+      <h1><span class="marca-cyan">Cyan</span>Code</h1>
+      <p class="slogan">{site.slogan}</p>
+      <p class="subtitulo">{site.descricao}</p>
+      <div class="botoes">
+        <a class="botao botao-primario botao-grande" href={rotas.projetos()}>Explorar projetos</a>
+        <a class="botao botao-secundario botao-grande" href={rotas.downloads()}>Downloads</a>
+        <a class="botao botao-secundario botao-grande" href={`https://github.com/${site.github.usuario}`} rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"></path></svg>
+          GitHub de {site.github.usuario}
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao secao-alt" aria-labelledby="titulo-indicadores">
+    <div class="container">
+      <h2 id="titulo-indicadores" class="visualmente-oculto">Indicadores</h2>
+      <ul class="indicadores">
+        <li class="cartao"><span class="numero">{formatarNumero(projetos.length)}</span><span class="rotulo">{projetos.length === 1 ? 'projeto publicado' : 'projetos publicados'}</span></li>
+        <li class="cartao"><span class="numero">{formatarNumero(totalVersoes)}</span><span class="rotulo">{totalVersoes === 1 ? 'versão publicada' : 'versões publicadas'}</span></li>
+        {
+          downloadsConhecidos.length > 0 && (
+            <li class="cartao">
+              <span class="numero">{formatarNumero(totalDownloads)}</span>
+              <span class="rotulo">downloads registrados pelo GitHub</span>
+            </li>
+          )
+        }
+        {
+          ultimaAtualizacao && (
+            <li class="cartao">
+              <span class="numero numero-data">
+                <time datetime={ultimaAtualizacao}>{formatarData(ultimaAtualizacao)}</time>
+              </span>
+              <span class="rotulo">última atualização</span>
+            </li>
+          )
+        }
+      </ul>
+      <p class="pequeno texto-2">Downloads contam os arquivos principais baixados pelo GitHub Releases; não representam usuários únicos.</p>
+    </div>
+  </section>
+
+  {
+    destaques.length > 0 && (
+      <section class="secao" aria-labelledby="titulo-destaques">
+        <div class="container">
+          <div class="secao-cabecalho">
+            <h2 id="titulo-destaques">Projetos em destaque</h2>
+            <a href={rotas.projetos()}>Ver todos os projetos →</a>
+          </div>
+          <div class="grade">
+            {destaques.map((p) => (
+              <CartaoProjeto projeto={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="secao secao-alt" aria-labelledby="titulo-atualizacoes">
+    <div class="container grade-2">
+      <div>
+        <div class="secao-cabecalho">
+          <h2 id="titulo-atualizacoes">Últimas atualizações</h2>
+          <a href={rotas.novidades()}>Todas as novidades →</a>
+        </div>
+        {
+          ultimas.length === 0 ? (
+            <p class="texto-2">Nenhum lançamento publicado até o momento.</p>
+          ) : (
+            <ol class="linha-tempo">
+              {ultimas.map(({ projeto, release }) => (
+                <li>
+                  <a href={`${rotas.versoes(projeto.config.slug)}#${release.tag}`}>
+                    {projeto.config.nome} {versaoDaTag(release.tag)}
+                  </a>
+                  <span class:list={['selo', release.tipo === 'estavel' ? 'selo-estavel' : 'selo-experimental']}>{release.tipo === 'estavel' ? 'Estável' : 'Experimental'}</span>
+                  <time class="texto-2 pequeno" datetime={release.publicadoEm}>
+                    {formatarData(release.publicadoEm)}
+                  </time>
+                </li>
+              ))}
+            </ol>
+          )
+        }
+      </div>
+      <div>
+        <div class="secao-cabecalho">
+          <h2>Acesso rápido aos downloads</h2>
+        </div>
+        {
+          comDownload.length === 0 ? (
+            <p class="texto-2">Nenhum download disponível no momento.</p>
+          ) : (
+            <ul class="downloads-rapidos">
+              {comDownload.map((p) => {
+                const a = arquivoPrincipal(p.estavel);
+                return (
+                  a &&
+                  p.estavel && (
+                    <li class="cartao">
+                      <div>
+                        <strong>{p.config.nome}</strong> {versaoDaTag(p.estavel.tag)}
+                        <br />
+                        <span class="texto-2 pequeno">{p.config.distribuicao?.sistema}</span>
+                      </div>
+                      <a class="botao botao-primario" href={a.url} download>
+                        Baixar <span class="visualmente-oculto">{p.config.nome}</span>
+                      </a>
+                    </li>
+                  )
+                );
+              })}
+            </ul>
+          )
+        }
+        <p class="pequeno"><a href={rotas.downloads()}>Todos os downloads e verificação de integridade →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="secao" aria-labelledby="titulo-comunidade">
+    <div class="container convite cartao">
+      <div>
+        <h2 id="titulo-comunidade">Participe da evolução dos projetos</h2>
+        <p class="texto-2">
+          Tem uma ideia, encontrou um erro ou quer deixar uma crítica? A Central de Sugestões e Feedback é anônima: não pede cadastro, nome ou e-mail.
+        </p>
+      </div>
+      <div class="botoes">
+        <BotaoFeedback />
+        <a class="botao botao-secundario" href={rotas.feedback()}>Como funciona</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(3.5rem, 9vw, 7rem);
+    text-align: center;
+    background:
+      radial-gradient(60rem 30rem at 50% -10%, var(--destaque-suave), transparent 70%),
+      var(--bg);
+  }
+  .hero-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 2rem + 4vw, 4.5rem);
+    letter-spacing: -0.02em;
+    margin: 0.75rem 0 0.25rem;
+  }
+  .marca-cyan {
+    color: var(--destaque);
+  }
+  .slogan {
+    font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+    font-weight: 500;
+    color: var(--texto);
+  }
+  .hero .subtitulo {
+    margin-inline: auto;
+    margin-bottom: 2rem;
+  }
+  .hero .botoes {
+    justify-content: center;
+  }
+  .indicadores {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  }
+  .indicadores li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .numero {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--destaque);
+    line-height: 1.1;
+  }
+  .numero-data {
+    font-size: 1.35rem;
+    padding-block: 0.4rem;
+  }
+  .rotulo {
+    color: var(--texto-2);
+  }
+  .linha-tempo {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-left: 2px solid var(--borda-forte);
+  }
+  .linha-tempo li {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    padding: 0.6rem 0 0.6rem 1.25rem;
+  }
+  .linha-tempo li::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 1.05rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--destaque);
+    box-shadow: var(--brilho);
+  }
+  .linha-tempo a {
+    font-weight: 500;
+  }
+  .downloads-rapidos {
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+    display: grid;
+    gap: 0.75rem;
+  }
+  .downloads-rapidos li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+  }
+  .convite {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    background:
+      radial-gradient(40rem 20rem at 100% 0%, var(--destaque-suave), transparent 70%),
+      var(--superficie);
+  }
+  .convite > div:first-child {
+    max-width: 40rem;
+  }
+  .convite p {
+    margin: 0;
+  }
+</style>
