@@ -47,6 +47,22 @@ export function carregarSite(raiz = RAIZ): SiteConfig {
   return r.data;
 }
 
+/**
+ * Marca usada pelo gerador de cadastros (scripts/novo-projeto.ts) nos campos que ainda exigem
+ * informação verificada. Um cadastro com essa marca nunca é aceito: validação e build falham.
+ */
+export const MARCA_PENDENTE = 'PREENCHER';
+
+/** Caminhos (ex.: "funcionalidades[0].titulo") cujo texto contém a marca de pendência. */
+export function camposPendentes(valor: unknown, caminho = ''): string[] {
+  if (typeof valor === 'string') return valor.includes(MARCA_PENDENTE) ? [caminho || '(raiz)'] : [];
+  if (Array.isArray(valor)) return valor.flatMap((v, i) => camposPendentes(v, `${caminho}[${i}]`));
+  if (valor && typeof valor === 'object') {
+    return Object.entries(valor).flatMap(([k, v]) => camposPendentes(v, caminho ? `${caminho}.${k}` : k));
+  }
+  return [];
+}
+
 /** Pastas de projetos cadastrados (pastas iniciadas por "_" são ignoradas, ex.: _modelo). */
 export function listarPastasProjetos(dir = DIR_PROJETOS): string[] {
   if (!existsSync(dir)) return [];
@@ -66,7 +82,13 @@ export function carregarConfigsProjetos(dir = DIR_PROJETOS): ProjectConfig[] {
       erros.push(`  ${rel}: arquivo não encontrado`);
       continue;
     }
-    const r = projectSchema.safeParse(lerYaml(arquivo));
+    const bruto = lerYaml(arquivo);
+    const pendentes = camposPendentes(bruto);
+    if (pendentes.length) {
+      erros.push(`  ${rel}: cadastro incompleto — campos ainda marcados com "${MARCA_PENDENTE}": ${pendentes.join(', ')}`);
+      continue;
+    }
+    const r = projectSchema.safeParse(bruto);
     if (!r.success) {
       erros.push(formatarErros(r.error, rel));
       continue;

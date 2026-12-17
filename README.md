@@ -35,7 +35,8 @@ Testes de ponta a ponta: `npx playwright install chromium && npm run build:e2e &
 |---|---|
 | [docs/ARQUITETURA.md](docs/ARQUITETURA.md) | Camadas, rotas, dados, segurança. |
 | [docs/DECISOES.md](docs/DECISOES.md) | Histórico de decisões técnicas. |
-| [docs/CADASTRO_DE_PROJETOS.md](docs/CADASTRO_DE_PROJETOS.md) | Como adicionar um projeto (modelo em `projects/_modelo/`). |
+| [AGENTS.md](AGENTS.md) | Instruções para agentes de IA, incluindo o cadastro de projetos novos. Prompt pronto em [docs/modelos/PROMPT_NOVO_PROJETO.md](docs/modelos/PROMPT_NOVO_PROJETO.md). |
+| [docs/CADASTRO_DE_PROJETOS.md](docs/CADASTRO_DE_PROJETOS.md) | Como adicionar um projeto (`npm run novo-projeto -- Dono/Repo`; modelo em `projects/_modelo/`). |
 | [docs/AUTOMACAO.md](docs/AUTOMACAO.md) | Workflows, disparo por release, GitHub Pages. |
 | [docs/GOOGLE_FORMS.md](docs/GOOGLE_FORMS.md) | Configuração da Central de Sugestões e Feedback. |
 | [docs/INTEGRACAO_SOFTWARES.md](docs/INTEGRACAO_SOFTWARES.md) | Padrão de links dentro dos aplicativos. |

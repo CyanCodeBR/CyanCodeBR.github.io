@@ -192,7 +192,7 @@ CyanCode/
 
 ## 15. Procedimentos
 
-- **Cadastrar novos projetos:** `docs/CADASTRO_DE_PROJETOS.md` (copiar `projects/_modelo/`, preencher, `npm run validate`, push).
+- **Cadastrar novos projetos:** `npm run novo-projeto -- Dono/Repo` gera o rascunho a partir do GitHub; campos `PREENCHER` bloqueiam validação e build até serem preenchidos (`docs/CADASTRO_DE_PROJETOS.md`). **Por outro agente de IA:** ele segue o `AGENTS.md` da raiz; prompt pronto em `docs/modelos/PROMPT_NOVO_PROJETO.md` (decisão D14).
 - **Publicar novas versões:** de um software, basta publicar o release no GitHub (o portal se atualiza sozinho); do portal, ver `docs/MANUTENCAO.md` (changelog, versão em `package.json`, `npm run verify`, push).
 - **Configurar o Google Forms:** `docs/GOOGLE_FORMS.md`.
 - **Manutenção e recuperação:** `docs/MANUTENCAO.md` e `docs/AUTOMACAO.md`.

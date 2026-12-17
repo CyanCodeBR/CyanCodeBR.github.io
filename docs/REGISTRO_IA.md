@@ -19,3 +19,8 @@ Nenhuma regra de negócio, motor, validador, banco ou empacotamento foi alterado
 **Arquivos locais fora dos repositórios:** Node.js 24 portátil e capturas temporárias apenas na pasta temporária da sessão. A execução do MultiScala para capturas usou banco temporário com `--demo` (pode ter gravado um arquivo de log em `%LOCALAPPDATA%\MultiScala\`).
 
 **Verificações:** ver seção "Resultados dos testes" do relatório técnico.
+
+## 16/12/2026 — Claude Code (Claude Opus 5.5) — mecanismo de cadastro de projetos por agentes
+
+**Escopo:** `AGENTS.md`, `CLAUDE.md`, `scripts/novo-projeto.ts`, `src/lib/novo-projeto.ts`, `scripts/conferir-formulario.ts`, trava `PREENCHER` em `src/lib/catalog.ts`, `tests/unit/novo-projeto.test.ts`, `.github/pull_request_template.md`, `docs/modelos/{PROMPT_NOVO_PROJETO,AGENTS-projeto}.md`, conferência do formulário em `links-externos.yml`, documentação (CADASTRO_DE_PROJETOS, DECISOES D14, README, CHANGELOG).
+**Ações externas:** leitura da API pública do GitHub (teste do gerador com `SrLuther/MultiScala`; rascunho de teste apagado) e da página pública do formulário.

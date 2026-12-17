@@ -57,3 +57,8 @@ Formato: contexto → decisão → consequências. Datas no fuso de Brasília.
 **Contexto:** havia trabalho em andamento no repositório do MultiScala; o portal ainda não estava publicado.
 **Decisão:** implementar o menu "Portal CyanCode" num worktree/branch local `feat/integracao-cyancode`, sem push nem release, com entrada "Não lançado" no CHANGELOG.
 **Consequências:** nenhuma interferência no trabalho existente; a mudança deve ser lançada só depois de o portal estar no ar no endereço configurado.
+
+## D14 — Cadastro de projetos novos por qualquer agente (16/12/2026)
+**Contexto:** projetos futuros devem entrar no portal como o MultiScala, inclusive por outros agentes de IA, sem inventar informações.
+**Decisão:** (1) `AGENTS.md` na raiz, formato lido pela maioria dos agentes, com `CLAUDE.md` importando-o; (2) `npm run novo-projeto` gera o rascunho com o que o GitHub informa e marca o resto com `PREENCHER`; (3) `carregarConfigsProjetos` recusa qualquer cadastro com essa marca, o que bloqueia validação e build, e não só um aviso; (4) `npm run conferir-formulario` confere a opção do projeto no Google Forms, também na verificação semanal; (5) entrega por pull request com checklist, porque push na `main` publica.
+**Consequências:** um rascunho incompleto nunca é publicado; o trabalho de pesquisa fica explícito em cada campo pendente. Editar o Google Forms continua sendo tarefa do proprietário.

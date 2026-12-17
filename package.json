@@ -21,7 +21,9 @@
     "check-links": "node scripts/check-links.ts",
     "verify": "npm run validate && npm run check && npm run lint && npm run test && npm run build && npm run check-links",
     "build:e2e": "node scripts/build-e2e.ts",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "novo-projeto": "node scripts/novo-projeto.ts",
+    "conferir-formulario": "node scripts/conferir-formulario.ts"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.8",

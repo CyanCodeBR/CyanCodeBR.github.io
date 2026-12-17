@@ -25,3 +25,5 @@ jobs:
         env:
           ASTRO_TELEMETRY_DISABLED: '1'
       - run: npm run check-links -- --externos
+      - name: Projetos presentes no formulário de feedback
+        run: npm run conferir-formulario
