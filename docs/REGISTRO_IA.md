@@ -29,3 +29,8 @@ Nenhuma regra de negócio, motor, validador, banco ou empacotamento foi alterado
 
 **Escopo:** `projects/simao/` (cadastro e logotipo (`assets/gato.png` do repositório, centralizado num quadro 3:2 para não ser cortado)), `data/` gerado pela sincronização, `CHANGELOG.md` e este registro. Texto baseado no branch `main` do Simão (0.6.0). Sem release, sem download e sem capturas de tela. Ajustado o teste E2E do catálogo, que fixava um único projeto.
 **Ações externas:** leitura da API pública do GitHub. Publicação autorizada pelo proprietário em 01/01/2027: commit, push do branch `projeto/simao` e merge na `main`.
+
+## 01/01/2027 — Claude Code (Claude Sonnet 5.6) — Simão 0.7.0
+
+**Escopo:** `projects/simao/project.yaml` (status experimental, download, funcionalidades, aviso) e `data/` da sincronização.
+**Ações externas, autorizadas pelo proprietário:** no repositório do Simão, push da `main`, marca e pré-lançamento `v0.7.0` com ZIP e SHA-256 (credencial do Git Credential Manager, sem gravá-la em arquivo); neste, push do branch e merge na `main`.

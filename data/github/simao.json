@@ -1,6 +1,6 @@
 {
   "versaoEsquema": 1,
-  "sincronizadoEm": "2027-01-01T15:22:20.485Z",
+  "sincronizadoEm": "2027-01-01T17:40:32.793Z",
   "repositorio": {
     "nomeCompleto": "SrLuther/simao",
     "url": "https://github.com/SrLuther/simao",
@@ -11,10 +11,40 @@
     "forks": 0,
     "issuesAbertas": 0,
     "branchPadrao": "main",
-    "atualizadoEm": "2026-12-23T02:51:12.000Z",
+    "atualizadoEm": "2027-01-01T17:22:37.000Z",
     "topicos": []
   },
-  "releases": [],
+  "releases": [
+    {
+      "tag": "v0.7.0",
+      "nome": "Simão 0.7.0 (pré-lançamento)",
+      "tipo": "experimental",
+      "publicadoEm": "2027-01-01T17:40:01.000Z",
+      "url": "https://github.com/SrLuther/simao/releases/tag/v0.7.0",
+      "notas": "Pré-lançamento: a BytePlus e arquivos Office e PDF reais ainda não foram testados.\n\n**Novidades:** visual da pantera, modos compacto e imersivo, vários motores de IA, anexar arquivo ou imagem,\nresposta detalhada, criação de imagem, tarefas, permissões e overlay com leitura e tradução.\nLista completa no [CHANGELOG](https://github.com/SrLuther/simao/blob/v0.7.0/CHANGELOG.md).\n\n**Como usar:** baixe o ZIP, extraia e abra `Simao\\Simao.exe`. Testado no Windows 11 de 64 bits.\nO executável não tem assinatura digital; o Windows pode exibir o aviso do SmartScreen.\n",
+      "arquivos": [
+        {
+          "nome": "Simao-0.7.0-win-x64.zip",
+          "tamanho": 346911106,
+          "downloads": 0,
+          "url": "https://github.com/SrLuther/simao/releases/download/v0.7.0/Simao-0.7.0-win-x64.zip",
+          "sha256": "ce8a252d5ec99b2f66309656836ddb32742337683f33c6bd19611d2901e8ac67",
+          "papel": "principal"
+        },
+        {
+          "nome": "Simao-0.7.0-win-x64.zip.sha256",
+          "tamanho": 90,
+          "downloads": 0,
+          "url": "https://github.com/SrLuther/simao/releases/download/v0.7.0/Simao-0.7.0-win-x64.zip.sha256",
+          "sha256": "bc3cc545b569c231e0d3c916746367b4b6928e93d20f53cb1f71ae118ab710e1",
+          "papel": "checksum"
+        }
+      ],
+      "sha256Principal": "ce8a252d5ec99b2f66309656836ddb32742337683f33c6bd19611d2901e8ac67",
+      "sha256Origem": "ambos",
+      "checksumDivergente": false
+    }
+  ],
   "refDocumentos": "main",
   "documentos": [
     "LEIAME.md",

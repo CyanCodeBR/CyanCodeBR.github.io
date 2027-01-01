@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); 
 ## [Não lançado]
 
 ### Adicionado
+- Simão 0.7.0 (experimental): download, novas funcionalidades e requisitos.
 - Projeto Simão cadastrado no catálogo (em desenvolvimento, sem download).
 - Central de Sugestões e Feedback ativa: formulário do Google Forms configurado em `site.config.yaml`, com projeto e versão pré-preenchidos.
 - `docs/modelos/criar-formulario.gs`: script do Google Apps Script que cria o formulário e a planilha de respostas.
