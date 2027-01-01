@@ -1,16 +1,16 @@
 {
-  "ultimaExecucao": "2027-01-01T17:40:28.206Z",
+  "ultimaExecucao": "2027-01-01T17:48:08.484Z",
   "projetos": {
     "multiscala": {
       "ok": true,
-      "ultimaTentativa": "2027-01-01T17:40:28.206Z",
-      "ultimoSucesso": "2027-01-01T17:40:28.206Z",
+      "ultimaTentativa": "2027-01-01T17:48:08.484Z",
+      "ultimoSucesso": "2027-01-01T17:48:08.484Z",
       "erro": null
     },
     "simao": {
       "ok": true,
-      "ultimaTentativa": "2027-01-01T17:40:28.206Z",
-      "ultimoSucesso": "2027-01-01T17:40:28.206Z",
+      "ultimaTentativa": "2027-01-01T17:48:08.484Z",
+      "ultimoSucesso": "2027-01-01T17:48:08.484Z",
       "erro": null
     }
   }
