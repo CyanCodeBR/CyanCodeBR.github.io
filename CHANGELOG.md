@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); 
 ## [Não lançado]
 
 ### Adicionado
+- Projeto Simão cadastrado no catálogo (em desenvolvimento, sem download).
 - Central de Sugestões e Feedback ativa: formulário do Google Forms configurado em `site.config.yaml`, com projeto e versão pré-preenchidos.
 - `docs/modelos/criar-formulario.gs`: script do Google Apps Script que cria o formulário e a planilha de respostas.
 - Cadastro de projetos novos por agentes de IA: `AGENTS.md` (e `CLAUDE.md`), `npm run novo-projeto -- Dono/Repo` (rascunho a partir do GitHub), bloqueio de cadastros com campos `PREENCHER` na validação e no build, `npm run conferir-formulario`, prompt pronto (`docs/modelos/PROMPT_NOVO_PROJETO.md`), trecho para o `AGENTS.md` dos projetos e modelo de pull request.

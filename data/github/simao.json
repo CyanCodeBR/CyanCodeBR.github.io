@@ -1,0 +1,23 @@
+{
+  "versaoEsquema": 1,
+  "sincronizadoEm": "2027-01-01T05:44:39.921Z",
+  "repositorio": {
+    "nomeCompleto": "SrLuther/simao",
+    "url": "https://github.com/SrLuther/simao",
+    "descricao": null,
+    "licenca": null,
+    "linguagem": "Python",
+    "estrelas": 0,
+    "forks": 0,
+    "issuesAbertas": 0,
+    "branchPadrao": "main",
+    "atualizadoEm": "2026-12-23T02:51:12.000Z",
+    "topicos": []
+  },
+  "releases": [],
+  "refDocumentos": "main",
+  "documentos": [
+    "LEIAME.md",
+    "CHANGELOG.md"
+  ]
+}

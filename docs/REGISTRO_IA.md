@@ -24,3 +24,8 @@ Nenhuma regra de negócio, motor, validador, banco ou empacotamento foi alterado
 
 **Escopo:** `AGENTS.md`, `CLAUDE.md`, `scripts/novo-projeto.ts`, `src/lib/novo-projeto.ts`, `scripts/conferir-formulario.ts`, trava `PREENCHER` em `src/lib/catalog.ts`, `tests/unit/novo-projeto.test.ts`, `.github/pull_request_template.md`, `docs/modelos/{PROMPT_NOVO_PROJETO,AGENTS-projeto}.md`, conferência do formulário em `links-externos.yml`, documentação (CADASTRO_DE_PROJETOS, DECISOES D14, README, CHANGELOG).
 **Ações externas:** leitura da API pública do GitHub (teste do gerador com `SrLuther/MultiScala`; rascunho de teste apagado) e da página pública do formulário.
+
+## 01/01/2027 — Claude Code (Claude Sonnet 5.6) — cadastro do projeto Simão
+
+**Escopo:** `projects/simao/` (cadastro e logotipo (`assets/gato.png` do repositório, centralizado num quadro 3:2 para não ser cortado)), `data/` gerado pela sincronização, `CHANGELOG.md` e este registro. Texto baseado no branch `main` do Simão (0.6.0). Sem release, sem download e sem capturas de tela. Ajustado o teste E2E do catálogo, que fixava um único projeto.
+**Ações externas:** leitura da API pública do GitHub. Publicação autorizada pelo proprietário em 01/01/2027: commit, push do branch `projeto/simao` e merge na `main`.

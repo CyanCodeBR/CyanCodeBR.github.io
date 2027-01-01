@@ -41,7 +41,7 @@ test('menu móvel abre e fecha com o botão e com Esc', async ({ page, isMobile 
 test('catálogo: pesquisa e filtros', async ({ page }) => {
   await page.goto('projetos/');
   const cartoes = page.locator('[data-projeto]:visible');
-  await expect(cartoes).toHaveCount(1);
+  await expect(cartoes).toHaveCount(await page.locator('[data-projeto]').count()); // sem filtro, todos aparecem
   await page.getByLabel('Pesquisar', { exact: true }).fill('escala');
   await expect(cartoes).toHaveCount(1);
   await page.getByLabel('Pesquisar', { exact: true }).fill('inexistente-xyz');

@@ -1,0 +1,77 @@
+# Cadastro do projeto Simão no portal CyanCode.
+# Modelo documentado: docs/CADASTRO_DE_PROJETOS.md
+# Informações extraídas do branch main do repositório oficial (versão 0.6.0): LEIAME.md,
+# docs/PROJETO.md e CHANGELOG.md. Não há release publicado, por isso não há "distribuicao".
+
+id: simao
+nome: Simão
+slug: simao
+resumo: Assistente pessoal para Windows, em português do Brasil, que conversa por texto e voz e tem a cara de um gato preto.
+descricao: >-
+  O Simão é um assistente pessoal para Windows, no estilo Jarvis, com a cara de um gato preto.
+  Conversa por texto e por voz em português do Brasil, busca notícias e informações atualizadas,
+  cuida de uma agenda, tem um navegador próprio e lembra o que aprende sobre quem usa.
+finalidade: >-
+  Ajudar no dia a dia no computador usando inteligência artificial gratuita (Nvidia e Google Gemini),
+  com chaves criadas pelo próprio usuário.
+publicoAlvo: Quem quer um assistente pessoal em português no Windows.
+categoria: Assistente pessoal
+status: em-desenvolvimento
+
+repositorio:
+  dono: SrLuther
+  nome: simao
+  publico: true
+  refDocumentacao: branch-padrao
+
+visivel: true
+destaque: false
+
+cores:
+  primaria: "#7C5CFF"
+  fundoLogo: "#12141F"
+
+midia:
+  logo: logo.png
+  logoAlt: Logotipo do Simão — rosto de um gato preto de olhos amarelos
+
+funcionalidades:
+  - titulo: Conversa por texto e voz
+    descricao: Um modelo rápido conversa; nas perguntas pesadas ele avisa que vai pensar e passa para um modelo mais forte.
+  - titulo: Botão Falar, chamado e conversa ao vivo
+    descricao: Fale pelo botão ou por Ctrl+Alt+S, chame por "Simão" (opcional) ou converse ao vivo, como numa ligação.
+  - titulo: Agenda
+    descricao: Marque, consulte e desmarque compromissos por texto ou voz, com lembrete na hora. Ligação opcional com o Google Agenda.
+  - titulo: Notícias, fatos e previsão do tempo
+    descricao: Resume notícias com links e datas, consulta a Wikipédia e informa a previsão de hoje até daqui a 6 dias.
+  - titulo: Navegador integrado
+    descricao: Pesquisa no Google quando você pede, resume a página aberta e olha a imagem da área do navegador.
+  - titulo: Abrir pastas
+    descricao: Abre pastas no Explorador de Arquivos ou no RustyFiles. Não move nem apaga nada.
+  - titulo: Acesso remoto
+    descricao: Com TailRemote e Tailscale, permite ver e controlar o PC pelo navegador. Ligar sempre pede um clique de confirmação na tela.
+  - titulo: Memória e temas
+    descricao: Lembra o que aprende sobre você, tem saudações e temas claro e escuro.
+
+diferenciais:
+  - Em português do Brasil.
+  - Usa serviços gratuitos de inteligência artificial, com a sua própria chave.
+  - No botão Falar e no chamado, a voz é transcrita no próprio computador.
+
+aviso: >-
+  Em desenvolvimento e ainda sem download publicado. Precisa de internet e de uma chave gratuita da
+  Nvidia ou do Google Gemini, com limites de uso. O que você pergunta vai para esses serviços e, no
+  plano gratuito do Gemini, revisores humanos podem ler. A ligação com o Google Agenda e o TailRemote
+  ainda não foram testados de verdade.
+
+documentacao:
+  - slug: leia-me
+    titulo: Leia-me do repositório
+    fonte: repo:LEIAME.md
+
+changelog: repo:CHANGELOG.md
+
+roadmap: []
+
+feedback:
+  opcaoFormulario: Simão
