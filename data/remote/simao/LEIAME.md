@@ -5,14 +5,16 @@ Assistente pessoal com cara de gato preto, para Windows.
 Documentação completa: [docs/PROJETO.md](docs/PROJETO.md). Mudanças por versão: [CHANGELOG.md](CHANGELOG.md).
 
 ## Como abrir
-Abra `dist\Simao\Simao.exe` uma vez. Ele cria o atalho "Simão" na área de trabalho.
-A pasta `dist\Simao` precisa ficar inteira no lugar.
+Baixe o ZIP em [Releases](https://github.com/SrLuther/simao/releases), extraia e abra `Simao\Simao.exe`. Ele cria o atalho
+"Simão" na área de trabalho. A pasta `Simao` precisa ficar inteira no lugar. O executável não tem assinatura digital:
+o Windows pode exibir o aviso do SmartScreen.
 
 ## Chaves (gratuitas)
 - Nvidia: https://build.nvidia.com
 - Gemini: https://aistudio.google.com/apikey
 
 Cole em **Configurações** dentro do Simão. Uma basta; com as duas, ele troca sozinho quando uma falha.
+O botão **Testar** confere a chave que está no campo, antes mesmo de salvar.
 Nunca mande a chave por conversa ou e-mail.
 
 ## Privacidade
@@ -40,8 +42,11 @@ Com o [TailRemote](https://github.com/LewisOrton/tailremote) e o [Tailscale](htt
 - Depois de aberto, ele pode voltar sozinho com o Windows: desative **Iniciar com o Windows** no painel dele.
 - É preciso o Tailscale conectado, com MagicDNS e certificados HTTPS ativados em https://login.tailscale.com/admin/dns. O Simão recusa o modo de rede local.
 
-## Cores do aro
-Azul: ouvindo. Amarelo: pensando. Verde: falando. Laranja: em repouso, esperando "Simão". Vermelho: só escuta pelo botão. Cinza: microfone silenciado.
+## Estados
+A pantera muda a cor dos olhos conforme o que o Simão está fazendo, e o estado aparece também escrito.
+
+## Anexos, respostas longas e imagens
+**Anexar** lê PDF, Word, Excel, PowerPoint, texto e imagem (não lê `.doc`, `.xls`, `.ppt` nem PDF digitalizado). O conteúdo vai para o serviço de IA em uso. **Resposta detalhada** responde por escrito, com botão de copiar o código. **Criar imagem** usa a cota gratuita da Cloudflare, com a sua chave.
 
 **Silenciar** fecha o microfone; apertar **Falar** ou **Reativar microfone** abre de novo.
 Na conversa ao vivo ele não ouve enquanto fala; para interromper, use o botão (ou ligue a opção, se usar fone).
@@ -53,7 +58,16 @@ As respostas escritas são lidas com a voz natural do Gemini; sem internet ou co
 
 Botão **Falar** ou Ctrl+Alt+S. O chamado "Simão" se liga nas configurações.
 
+## Quando algo falha
+Se a conversa ao vivo cair, o Simão avisa em voz (mesmo sem internet) e tenta voltar sozinho por cerca de um minuto e meio. Se o Gemini não reagir 12 segundos depois de um pedido seu, ele reconecta; barulho não conta, e uma palavra solta só conta se você insistir.
+
+Uma ação demorada é cancelada quando ainda não fez nada. Se já não dá para cancelar, ele diz que continua em execução, não a repete e avisa quando terminar.
+
+O que deu errado fica em `%APPDATA%\Simao\simao.log` (até 2 MB, os mais antigos são apagados). Chaves, códigos de acesso e e-mails são apagados do texto, e o que você conversa não é registrado. Mesmo assim, olhe antes de mandar o arquivo para alguém.
+
+Só uma cópia do Simão fica aberta por vez: abrir de novo traz a janela que já está aberta.
+
 ## Para quem for mexer no código
-`.venv\Scripts\python -m pytest` e `.venv\Scripts\pyinstaller simao.spec`.
+`.venv\Scripts\python -m pytest` e `.venv\Scripts\pyinstaller simao.spec`. Para testar uma mudança sem trocar a versão em uso: `.venv\Scripts\python ferramentas\compilar_homologacao.py`. Antes de publicar, leia a [política de desenvolvimento](docs/politica-de-desenvolvimento.md). Os avisos falados são regravados com `.venv\Scripts\python ferramentas\gerar_avisos.py`.
 
 Ao lançar uma versão: mude o número em `simao/__init__.py` e `pyproject.toml`, descreva no `CHANGELOG.md`, salve no git e marque com `git tag vX.Y.Z`.

@@ -1,7 +1,7 @@
 # Cadastro do projeto Simão no portal CyanCode.
 # Modelo documentado: docs/CADASTRO_DE_PROJETOS.md
-# Informações extraídas do branch main do repositório oficial (versão 0.6.0): LEIAME.md,
-# docs/PROJETO.md e CHANGELOG.md. Não há release publicado, por isso não há "distribuicao".
+# Informações extraídas do branch main do repositório oficial (versão 0.7.0): LEIAME.md,
+# docs/PROJETO.md e CHANGELOG.md.
 
 id: simao
 nome: Simão
@@ -16,7 +16,7 @@ finalidade: >-
   com chaves criadas pelo próprio usuário.
 publicoAlvo: Quem quer um assistente pessoal em português no Windows.
 categoria: Assistente pessoal
-status: em-desenvolvimento
+status: experimental
 
 repositorio:
   dono: SrLuther
@@ -53,16 +53,50 @@ funcionalidades:
   - titulo: Memória e temas
     descricao: Lembra o que aprende sobre você, tem saudações e temas claro e escuro.
 
+  - titulo: Anexos
+    descricao: Pergunte sobre um PDF, Word, Excel, PowerPoint, texto ou imagem.
+  - titulo: Resposta detalhada
+    descricao: Resposta por escrito, com o código formatado e botão de copiar.
+  - titulo: Criar imagem
+    descricao: Gera imagens pela cota gratuita da Cloudflare, com a sua chave.
+  - titulo: Vários motores de IA
+    descricao: Além de Nvidia e Gemini, outros serviços gratuitos ou com cota gratuita, com troca automática quando um falha.
+  - titulo: Tarefas e permissões
+    descricao: Monta um plano, pede sua aprovação e executa. Você define o que ele pode fazer e em quais pastas.
+  - titulo: Overlay com leitura e tradução
+    descricao: Uma janela sobre a tela lê o texto da região marcada e o traduz. Nada é enviado ao jogo.
+
 diferenciais:
   - Em português do Brasil.
   - Usa serviços gratuitos de inteligência artificial, com a sua própria chave.
   - No botão Falar e no chamado, a voz é transcrita no próprio computador.
 
 aviso: >-
-  Em desenvolvimento e ainda sem download publicado. Precisa de internet e de uma chave gratuita da
-  Nvidia ou do Google Gemini, com limites de uso. O que você pergunta vai para esses serviços e, no
-  plano gratuito do Gemini, revisores humanos podem ler. A ligação com o Google Agenda e o TailRemote
-  ainda não foram testados de verdade.
+  Versão experimental. Precisa de internet e de uma chave gratuita de um dos serviços de IA, com
+  limites de uso. O que você pergunta ou anexa vai para o serviço em uso e, no plano gratuito do
+  Gemini, revisores humanos podem ler. A BytePlus pode cobrar o excedente da cota. A BytePlus, a
+  ligação com o Google Agenda e o TailRemote ainda não foram testados de verdade.
+
+distribuicao:
+  arquivoPrincipal:
+    - "Simao-*-win-x64.zip"
+  arquivoChecksum:
+    - "*.sha256"
+  sistema: Windows 11 (64 bits) — testado só no 11
+  formato: Pacote portátil (ZIP), sem instalador
+  requisitos:
+    - Windows 11 de 64 bits.
+    - Internet e uma chave de um serviço de IA (há opções gratuitas).
+    - Microfone, para usar a voz.
+  instalacao:
+    - Baixe o arquivo ZIP e extraia em qualquer pasta.
+    - Abra Simao\Simao.exe.
+    - Cole a sua chave em Configurações.
+  atualizacao:
+    - Feche o Simão, baixe o ZIP da nova versão e substitua a pasta.
+    - "Os dados ficam em %APPDATA%\\Simao, fora da pasta do programa."
+  observacoes:
+    - O executável não tem assinatura digital; o Windows pode exibir o aviso do SmartScreen.
 
 documentacao:
   - slug: leia-me
